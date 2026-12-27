@@ -1,0 +1,13 @@
+OpenVSP 3.57.1 VSPAERO | 4.615 m/s | Re 33842 | rho 1.199 | S 0.0748 m2
+Fixed CL=W/qS, then Cm=0 interpolation (speed inferred at unchanged Re, no retrim).
+Estimated masses in grams. Body 27.61, H 3, V 1.5, ballast x=-130 mm, target CG x=34.342 mm.
+Wing mass 16.4*(0.8+0.2*profile vertical extent / AG03 extent). No separate ailerons.
+NACA0006 tails. Elliptical body sections, fin raised 2.5 mm, H x=340.3 mm.
+Potential flow screening only. No mesh convergence or low-Re transition validation.
+foil wing ballast total CL CD Cm alpha L/D alpha_Cm0 V_est LD_Cm0
+NACA2412 19.31792 15.63679 67.06471 0.68886 0.07083 0.03852 5.10713 9.72521 6.39203 4.30261 9.88841
+AG03 16.40000 15.27000 63.78000 0.65512 0.06755 0.04606 4.96751 9.69793 7.38238 4.04200 10.02192
+NACA2408 17.33893 15.38802 64.83696 0.66597 0.06871 0.04022 4.84422 9.69208 6.22019 4.28685 9.92396
+clarky 19.33307 15.63869 67.08176 0.68903 0.07128 0.03395 4.10459 9.66675 6.63290 4.03490 9.81983
+ag35 17.56928 15.41698 65.09626 0.66864 0.07051 0.10943 3.65573 9.48333 8.03578 3.70349 9.66906
+Arc4 16.08035 15.22982 63.42017 0.65142 0.06984 0.06902 2.78363 9.32705 7.21679 3.67938 9.59755

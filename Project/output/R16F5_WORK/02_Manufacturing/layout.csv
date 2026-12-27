@@ -1,0 +1,80 @@
+stock,x,y,width,height,part,kind,note
+B1,2.0,2.0,526.0,20.0,SideL,FLIGHT,526x20 port side
+B1,2.0,24.5,526.0,20.0,SideR,FLIGHT,526x20 stbd side
+B1,2.0,47.0,512.0,16.0,Belly,FLIGHT,
+B1,530.5,2.0,236.0,16.0,DeckWing,FLIGHT,
+B1,530.5,20.5,232.0,16.0,DeckSeal,FLIGHT,
+B1,769.0,2.0,154.866,23.0,TaperSideL,FLIGHT,
+B1,765.0,27.5,154.866,23.0,TaperSideR,FLIGHT,
+B1,530.5,39.0,155.681,16.0,TaperFloor,FLIGHT,
+B1,688.681,53.0,154.779,16.0,TaperDeck,FLIGHT,
+B1,845.96,53.0,95.0,16.5,PadR,FLIGHT,
+B1,516.5,57.5,95.0,16.5,PadL,FLIGHT,
+B1,926.366,2.0,65.0,16.0,BalanceBed,FLIGHT,F5 shortened 65x16 X=-259..-194
+B1,926.366,20.5,48.374,16.0,Bow2,FLIGHT,
+B1,943.46,39.0,30.1,14.0,LapL,FLIGHT,
+B1,943.46,55.5,30.1,14.0,LapR,FLIGHT,
+B1,977.24,20.5,15.232,16.0,Bow0,FLIGHT,
+B1,976.06,39.0,10.0,22.0,FinKey,FLIGHT,
+B1,614.0,57.5,10.77,16.0,Bow1,FLIGHT,
+B2,2.0,2.0,347.0,10.0,WR_TE,FLIGHT,
+B2,351.5,2.0,347.0,10.0,WL_TE,FLIGHT,
+B2,701.0,2.0,141.0,9.971,WR_Rib01,FLIGHT,4mm spar slot
+B2,844.5,2.0,141.0,9.971,WR_Rib02,FLIGHT,4mm spar slot
+B2,701.0,14.471,141.0,9.971,WR_Rib03,FLIGHT,4mm spar slot
+B2,844.5,14.471,141.0,9.971,WR_Rib04,FLIGHT,4mm spar slot
+B2,2.0,14.5,141.0,9.971,WR_Rib05,FLIGHT,4mm spar slot
+B2,145.5,14.5,141.0,9.971,WR_Rib06,FLIGHT,4mm spar slot
+B2,289.0,14.5,141.0,9.971,WR_Rib07,FLIGHT,4mm spar slot
+B2,432.5,14.5,141.0,9.971,WR_Rib08,FLIGHT,4mm spar slot
+B2,576.0,26.943,141.0,9.971,WL_Rib01,FLIGHT,4mm spar slot
+B2,719.5,26.943,141.0,9.971,WL_Rib02,FLIGHT,4mm spar slot
+B2,2.0,26.971,141.0,9.971,WL_Rib03,FLIGHT,4mm spar slot
+B2,145.5,26.971,141.0,9.971,WL_Rib04,FLIGHT,4mm spar slot
+B2,289.0,26.971,141.0,9.971,WL_Rib05,FLIGHT,4mm spar slot
+B2,432.5,26.971,141.0,9.971,WL_Rib06,FLIGHT,4mm spar slot
+B2,576.0,39.414,141.0,9.971,WL_Rib07,FLIGHT,4mm spar slot
+B2,719.5,39.414,141.0,9.971,WL_Rib08,FLIGHT,4mm spar slot
+B2,2.0,39.443,141.0,9.966,WR_Rib00,FLIGHT,8mm root slot
+B2,145.5,39.443,141.0,9.966,WL_Rib00,FLIGHT,8mm root slot
+B2,863.0,26.943,133.0,5.0,SeatR,FLIGHT,
+B2,863.0,34.443,133.0,5.0,SeatL,FLIGHT,
+B2,576.0,14.5,36.0,9.861,Coupon_Rib4mm,COUPON,Test cut: 4mm spar slot kerf check
+B2,614.5,14.5,36.0,9.856,Coupon_RootRib8mm_A,COUPON,Test cut: 8mm root slot kerf check
+B2,653.0,14.5,36.0,9.856,Coupon_RootRib8mm_B,COUPON,Test cut: 8mm root slot backup
+B2,289.0,39.443,16.0,18.0,Frame2,FLIGHT,X=-175 (kept; middle hook-bay frame)
+B2,307.5,39.443,16.0,18.0,Frame3,FLIGHT,X=-37
+B2,326.0,39.443,16.0,18.0,Frame4,FLIGHT,X=45.5
+B2,344.5,39.443,16.0,18.0,Frame5,FLIGHT,X=124
+B2,363.0,39.443,16.0,18.0,Frame6,FLIGHT,X=181
+B2,381.5,39.443,16.0,18.0,DriveFrameF,FLIGHT,F5 forward hook-bay frame X=-194..-192
+B2,400.0,39.443,16.0,18.0,DriveFrameA,FLIGHT,F5 aft hook-bay frame X=-166..-164
+B2,418.5,39.443,16.0,16.75,Frame1,FLIGHT,X=-278
+B2,437.0,39.443,16.0,12.625,Frame0,FLIGHT,X=-311
+B2,455.5,39.443,11.193,12.392,TailWeb,FLIGHT,Boom web
+B2,988.0,2.0,6.695,7.144,KeyWeb,FLIGHT,Hand notch 1 wide to Z=-8
+B2,469.193,39.443,16.0,2.0,End,FLIGHT,"Nose end-cap X=-326..-324 (center -325, Z=-19..-17)"
+B4,2.0,2.0,347.0,7.5,WR_Spar,FLIGHT,
+B4,351.5,2.0,347.0,7.5,WL_Spar,FLIGHT,
+B4,2.0,12.0,347.0,5.2,WR_LE,FLIGHT,
+B4,351.5,12.0,347.0,5.2,WL_LE,FLIGHT,
+B4,701.0,2.0,286.0,2.0,TailSpar,FLIGHT,
+B4,701.0,6.5,40.0,7.5,Coupon_Spar4x7p5,COUPON,Test cut: 4x7.5 spar kerf fit
+B4,743.5,6.5,46.0,4.0,Saddle,FLIGHT,
+B4,792.0,6.5,18.0,9.176,ShoeR_Ply1,FLIGHT,"F5 laminated shoe R ply 1/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+B4,812.5,6.5,18.0,9.176,ShoeR_Ply2,FLIGHT,"F5 laminated shoe R ply 2/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+B4,833.0,6.5,18.0,9.176,ShoeR_Ply3,FLIGHT,"F5 laminated shoe R ply 3/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+B4,853.5,6.5,18.0,9.176,ShoeR_Ply4,FLIGHT,"F5 laminated shoe R ply 4/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+B4,874.0,6.5,18.0,9.176,ShoeL_Ply1,FLIGHT,"F5 laminated shoe L ply 1/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+B4,894.5,6.5,18.0,9.176,ShoeL_Ply2,FLIGHT,"F5 laminated shoe L ply 2/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+B4,915.0,6.5,18.0,9.176,ShoeL_Ply3,FLIGHT,"F5 laminated shoe L ply 3/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+B4,935.5,6.5,18.0,9.176,ShoeL_Ply4,FLIGHT,"F5 laminated shoe L ply 4/4 (4x4=16mm wide, 8.1deg sole, PROVISIONAL)"
+M5,2.0,2.0,286.0,52.0,Stab,FLIGHT,
+M5,290.5,2.0,56.0,112.0,Fin,FLIGHT,
+M5,349.0,2.0,60.0,52.0,Coupon_M5_Tail,COUPON,Test cut: M5 tail slicing & sanding coupon
+M5,411.5,2.0,41.0,5.0,FinCollar,FLIGHT,
+P2,2.0,2.0,71.901,9.084,JoinerF,FLIGHT,
+P2,76.401,2.0,71.901,9.084,JoinerA,FLIGHT,
+P2,150.803,2.0,36.0,16.0,HookBase,FLIGHT,F5 co-pin HookBase X=-200..-164 (PROVISIONAL)
+P2,189.303,2.0,36.0,7.2,Coupon_JoinerP2_A,COUPON,Test cut: P2 joiner + spar 8mm stack check
+P2,227.803,2.0,36.0,7.2,Coupon_JoinerP2_B,COUPON,Test cut: P2 joiner pair check

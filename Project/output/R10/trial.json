@@ -1,0 +1,71 @@
+{
+  "wing": 2,
+  "tail": -1.4,
+  "seat_y": 6,
+  "saddle_width": 3,
+  "foam": 45,
+  "wood": 134,
+  "film": 60,
+  "overlap": 0.05,
+  "ballast_x": -79,
+  "ballast_z": -15,
+  "extra_g_xyz": {
+    "Hook": [
+      1,
+      -57.2,
+      0,
+      -27
+    ],
+    "BondWing": [
+      0.45,
+      40,
+      0,
+      -1
+    ],
+    "BondHull": [
+      0.45,
+      65,
+      0,
+      -12
+    ],
+    "BondTail": [
+      0.12,
+      363,
+      0,
+      1
+    ],
+    "Bands": [
+      0.3,
+      -120,
+      0,
+      -14
+    ],
+    "PadStops": [
+      0.25,
+      -120,
+      0,
+      -15
+    ],
+    "ID": [
+      0.05,
+      40,
+      0,
+      3
+    ],
+    "ForwardM3": [
+      2.5,
+      -120,
+      0,
+      -13.5
+    ],
+    "SideLock": [
+      0.25,
+      -79,
+      0,
+      -15
+    ]
+  },
+  "side_M3_g": 4.6,
+  "reference_alpha_deg": 4.89133,
+  "trial_only": true
+}

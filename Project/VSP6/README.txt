@@ -1,0 +1,1 @@
+Use rank/comparison.txt and rank/ only. Other runs are preliminary.

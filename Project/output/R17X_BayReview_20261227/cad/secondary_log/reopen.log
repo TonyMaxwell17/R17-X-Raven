@@ -1,0 +1,13 @@
+2026-12-27T17:43:20 Revision 34.4.1 initial documents 0
+2026-12-27T17:43:30 source C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\cad\check_e566005\recheck\scratch\SW\R17_FINAL.SLDASM OpenDoc6 err=0 warn=0 readOnlyRequest=True
+2026-12-27T17:43:41 source 81/81 fixed, resolved, local, identity. Check3 total=0 top-level feature flags=0 NeedsRebuild2=0
+2026-12-27T17:43:48 PackAndGo 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2026-12-27T17:43:54 copy C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\cad\check_e566005\recheck\SW\R17_FINAL.SLDASM OpenDoc6 err=0 warn=0 readOnlyRequest=False
+2026-12-27T17:44:03 before_save 81/81 fixed, resolved, local, identity. Check3 total=0 top-level feature flags=0 NeedsRebuild2=0
+2026-12-27T17:44:03 assembly-only Save3 True err=0 warn=0
+2026-12-27T17:44:14 reopen C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\cad\check_e566005\recheck\SW\R17_FINAL.SLDASM OpenDoc6 err=0 warn=0 readOnlyRequest=False
+2026-12-27T17:44:22 reopen 81/81 fixed, resolved, local, identity. Check3 total=0 top-level feature flags=0 NeedsRebuild2=0
+2026-12-27T17:44:23 Interference count excluding coincident=0
+2026-12-27T17:44:25 R17_FINAL STEP True err=0 warn=0
+2026-12-27T17:44:32 Subset export only, temporary exclusions=51
+2026-12-27T17:44:32 R17_Body STEP True err=0 warn=0

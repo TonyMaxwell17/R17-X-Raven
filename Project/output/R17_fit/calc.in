@@ -1,0 +1,87 @@
+"""R17 preliminary fit check. Run in Project/output/R17_fit or pass path to F5pts.npz.
+Python 3, numpy, scipy. Lengths in mm. No CAD or aerodynamic files are overwritten.
+"""
+from pathlib import Path
+import numpy as np, sys
+from scipy.spatial import ConvexHull
+from scipy.spatial.transform import Rotation
+from scipy.optimize import differential_evolution
+path=Path(sys.argv[1]) if len(sys.argv)>1 else Path('../R16F5_FINAL/04_Analysis/F5pts.npz')
+import json,base64,zlib
+# Embedded F5 tessellation (mm) and BOM subset allow independent reproduction.
+raw=json.loads(zlib.decompress(base64.b64decode('BASE64')))
+bom=raw['bom']
+a=np.load(path) if len(sys.argv)>1 else dict(p=np.array(raw['pts']),id=np.array(raw['names']))
+p=a['p']; ids=a['id']
+box=np.array([700.,700.,250.])
+di,inc=np.deg2rad([3.,2.])
+mask=np.array([n.startswith(('WL_','WR_','Film')) for n in ids])
+u=np.column_stack([np.sin(di)*np.sin(inc)*np.ones(len(p)),np.cos(di)*np.sign(p[:,1]),np.sin(di)*np.cos(inc)*np.ones(len(p))])
+t=abs(p[:,1])/np.cos(di)
+def geom(span,tip=155.,panel=80.):
+    # Keep all inboard interfaces fixed. Stretch wing only outboard of y=160 mm.
+    b=span/2
+    q=p.copy(); r=np.clip((t-160)/(347-160),0,1)*mask
+    q+=u*((b-347)*r)[:,None]
+    if tip!=155:
+        # Full-chord inner panel plus symmetric, linearly tapered tips about mid-chord.
+        # Use original closed wing-end section as the template; illustrative only.
+        tipmask=mask & (t>346.995)
+        end=q[tipmask]
+        corner=end-u[tipmask]*panel
+        center=u[tipmask]*b+77.5*np.array([np.cos(inc),0,-np.sin(inc)])
+        end=center+(end-center)*tip/155
+        q=np.vstack([p[~mask],p[mask & (t<.01)],corner,end])
+    return q
+def R(angles):
+    return Rotation.from_euler('xyz',angles,degrees=True).as_matrix()
+def dims(q,angles):
+    return np.ptp(q@R(angles).T,axis=0)
+def info(span,angles=(0,0,45),tip=155):
+    q=geom(span,tip);v=q@R(angles).T
+    print(span,angles,tip,'extents',np.ptp(v,0).round(3),'clearance',((box-np.ptp(v,0))/2).round(2),'offset',((box-v.max(0)-v.min(0))/2).round(2))
+    if tip==155: print('limits',ids[v.argmin(0)],ids[v.argmax(0)])
+def search(gap,seed=11):
+    # linear extension; support function of the original points, no planar box approximations
+    d=(geom(900)-p)/206.
+    idx=np.unique(np.concatenate([ConvexHull(v).vertices for v in (p,p+d*150,p+d*206)]))
+    def objective(x):
+        sizes=dims(p[idx]+d[idx]*(x[3]-694),x[:3])
+        return -x[3]+20*max(0.,(sizes-box+2*gap).max())
+    opt=differential_evolution(objective,[(-19,19),(-23,23),(0,90),(694,930)],popsize=14,seed=seed,tol=1e-9,maxiter=400)
+    x=opt.x
+    print('gap',gap,'rot,span',x,'full set',dims(geom(x[3]),x[:3]))
+def check(span,angles,err=.5):
+    from itertools import product
+    q=geom(span);v=q@R(angles).T
+    ofs=.5*(box-v.min(0)-v.max(0))
+    g=[]
+    for da in product([-err,0,err],repeat=3):
+        v=q@R(np.array(angles)+da).T+ofs
+        g.append(np.minimum(v.min(0),box-v.max(0)))
+    print('Fixed translation, 27 angle combinations, +/-',err,'deg. Min per axis:',np.min(g,axis=0))
+def mass(span):
+    f=span/694
+    # F5 BOM estimates. WingBond, two spars, LE/TE and skin scale with unfolded length.
+    # Four additional ribs for 840 mm. No strength upgrades. Balance at x=38.
+    added=[(float(i['g'])*(f-1),float(i['X'])+(span-694)/4*np.sin(inc)*np.sin(di)) for i in bom if i['Part'].endswith(('_Spar','_TE','_LE')) or i['Part'].startswith(('Film','WingBond'))]
+    added.append((4*.253195,63.9))
+    e=sum(m for m,x in added)
+    dm=sum(m*(x-38) for m,x in added)/(38+220)
+    m0=sum(float(i['g']) for i in bom)
+    M=m0+e+dm
+    print('Wing addition, extra ballast, new mass (g):',e,dm,M)
+    print('Wing loading N/m2, root 3g N mm, tip deflection ratio, induced drag ratio at equal speed/load factor/e:',M*9810/(155*span),M*.00981*span*3/8,M/m0*f**3,(M/m0/f)**2)
+if __name__=='__main__':
+    for span,angle in [(694,0),(694,45),(820,45),(835,45),(850,45)]:
+        info(span,[0,0,angle])
+    for span,roll in [(850,15),(845,15),(840,14),(850,14),(855,15)]:
+        info(span,[roll,0,45])
+    for tip in (125,115,100): info(860,[0,0,45],tip)
+    info(840,[15,0,45])
+    info(900,[15,0,45],105)
+    check(840,[15,0,45]);check(840,[15,0,45],1)
+    mass(840)
+    print("Flat 45deg limiting spans mm (0/5/10 margin):",[694+((700-g*2)-dims(p,[0,0,45])[0])*2**.5/np.cos(di) for g in (0,5,10)])
+    for g in [0,5,10]: search(g)
+

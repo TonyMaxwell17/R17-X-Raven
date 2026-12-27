@@ -1,0 +1,17 @@
+0
+ansition at x/c =  0.2181   28
+
+  15   rms: 0.5299E-05   max: -.4334E-04   D at   37  2
+       a = -3.000      CL = -0.1982
+      Cm = -0.0341     CD =  0.03174   =>   CDf =  0.01173    CDp =  0.02001
+ plradd ia,ip,cpol           29           0  7.65969220E-04
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+
+.OPERva   c>  
+ Polar accumulation disabled
+
+.OPERv   c>  
+ XFOIL   c>  

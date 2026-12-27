@@ -1,0 +1,24 @@
+Output C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\flight\fine_20261227_120637_203674
+{'python': '3.13.9', 'numpy': '2.3.5', 'scipy': '1.16.3', 'numba': '0.62.1', 'pandas': '2.3.3', 'llvmlite': '0.45.1'}
+hold SHA256 0efc267e4fed6497ff630da928243eeb224c2bcde0f5b26fbc23799a04ddb47f DB_KEYS ['F5', 'C1_840_M3_IW15', 'C2_835_M3_IW20', 'C3_845_M3_IW10', 'C4_840_M2_IW15', 'R17_V4_FINAL']
+F5 SHA256 records matching 349
+9/9 CFD diagnostics matched. CD_BL 0.019203882199444897 mesh SHA256 8ceade5b3c2ff0e6fe1ff9c123b2f4c3f11c6f366228c99146af192034ca4b5f
+CAD cloud/hull 3162 185 interfaces (np.float64(-178.52786404500043), 365.60118009533085, 200.0, -26.0, 6.0, 3.6793615633754113, -0.03489949670250097, 158.0) shoe [125.74367149   0.13213167  -4.85268417   2.           6.
+   2.           1.        ] nominal angles [17.4 17.4 17.4]
+Matched primary directory C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\flight\run_20261227_120136_097770
+Starting A_t0_d3_fine wall 3.87
+A_t0_d3_fine [3.90115074 4.3884057  4.82109607] deep, steep, fail, out: 82 1409 0 86
+Starting A_t1_d0_fine wall 34.46
+A_t1_d0_fine [3.93529249 4.41565425 4.85237297] deep, steep, fail, out: 67 1313 0 71
+Starting A_t1_d3_fine wall 54.24
+A_t1_d3_fine [3.87133666 4.36904104 4.80187597] deep, steep, fail, out: 98 1427 0 102
+Starting A_t2_d0_fine wall 74.27
+A_t2_d0_fine [3.90457876 4.39510195 4.83130699] deep, steep, fail, out: 79 1339 0 82
+Starting A_t2_d3_fine wall 94.34
+A_t2_d3_fine [3.84823988 4.34856864 4.7809627 ] deep, steep, fail, out: 107 1456 0 111
+Starting A_t3_d0_fine wall 114.61
+A_t3_d0_fine [3.87966574 4.3741776  4.81081034] deep, steep, fail, out: 91 1364 0 94
+Starting A_t3_d3_fine wall 133.72
+A_t3_d3_fine [3.80692411 4.32805764 4.7618044 ] deep, steep, fail, out: 124 1479 0 125
+Elapsed 152.6294984000001 seconds
+Complete. All eight A cases at 0.50ms throughout.

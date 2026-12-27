@@ -1,0 +1,41 @@
+UNNC AERO1004 Group 04 — R16-F5 Pre-Cut & Pre-Launch Engineering Checklist
+===========================================================================
+CURRENT RELEASE STATUS:  *** HOLD — 接口待核，不放行全板切割与弹射 (NOT 100% LAUNCH-SAFE) ***
+MACHINABLE NOW:          Test coupons (B2/B4/P2/M5) & Page 4 non-energized 1:1 gauge ONLY.
+HELD UNTIL GATE PASS:    Full flight sheets (especially P2 HookBase, DriveFrames, B4 Shoes) & catapult launch.
+
+[PART A — MANDATORY PHYSICAL LAUNCHER & STANDARD HOOK MEASUREMENTS (UN-ENERGIZED ONLY!)]
+Do NOT install elastic bands or cut full flight sheets until ALL items A1-A7 are recorded:
+  [ ] A1. Side & rear photos of school launcher with 100 mm steel ruler in plane (camera >= 1.5 m).
+  [ ] A2. Measure co-pin shaft diameter (phi_pin) AND exact vertical datum (PIN CENTER vs PIN TOP EDGE):
+          -> CRITICAL: If phi=8 mm pin CENTER is at Z=-32, pin TOP is at Z=-28 (0.0 mm gap to HookBase,
+             belly-drop contact risk jumps from 31.1% to 61.7%!).
+  [ ] A3. Inspect actual school-issued standard hook (complete sketch + caliper dimensions):
+          -> MUST be aft-opening (closed 12 mm downward U-slot fails 3000/3000 at first 0.5 mm slack).
+          -> Check whether hook upper wall physically constrains pin downward (Branch B vs Branch A).
+          -> Measure real hook height, bonding footprint (<=36x16 mm), and real hook mass (replaces 1.0 g HookREF est.).
+  [ ] A4. Measure co-pin release kinematics: drop distance, delay, pivot/flip mechanism, REBOUND, and sled top deck Z:
+          -> NOTE: Idealized 17.5 deg/42 mm flip WITHOUT rebound (32/3000) is an UNVERIFIED HYPOTHESIS;
+             adding rebound jumps its risk to 907/3000 (30.2%), matching straight drop (932/3000 = 31.1%).
+          -> Sled deck 12 mm below pin has 66/3000 (2.2%) clearance hits; measure actual sled top height!
+  [ ] A5. Place 1:1 Non-Energized Interface Gauge (R16F5_1to1.pdf Page 4) on UN-ENERGIZED rail:
+          -> Confirm co-pin seats at (-182, -32) while rear rollers seat on shoe at (126, +/-160, -5.665).
+          -> Confirm zero interference with HookREF/belly/boom across full carriage travel & rear roller span covers Y=+/-160.
+  [ ] A6. Measure static elastic pull force at launch draw:
+          -> Zero-speed lift-off limit is aMax0 = 10.14 m/s^2 (mu=0, F<=0.543 N), 9.30 m/s^2 (mu=0.1, F<=0.508 N),
+             8.46 m/s^2 (mu=0.2, F<=0.473 N). Exceeding aMax0 lifts nose prematurely and INVALIDATES free-flight IC!
+  [ ] A7. Measure actual rail inclination angle (nominal 17.4 deg) & release height H_end (nominal 1.05 m).
+
+[PART B — MANDATORY MANUFACTURING TEST COUPONS (OK TO CUT NOW)]
+  [ ] B1. Cut B2 Coupon_RootRib8mm_A/B, B2 Coupon_Rib4mm, B4 Coupon_Spar4x7p5, P2 Coupon_JoinerP2_A/B.
+  [ ] B2. Dry-fit spar + 2x joiners into 8 mm root slot and spar into 4 mm rib slot; verify real laser kerf.
+  [ ] B3. Cut & sand M5 Coupon_M5_Tail (60x52) to 3.80 mm HT profile; verify surface finish & mass.
+  [ ] B4. Bond test coupon (P2 to B1/B2 balsa) and pull-test to >= 5 N (covers 4.15 N lock-up check).
+
+[PART C — AIRFRAME BUILD & HAND-GLIDE TRIM (ONLY AFTER PARTS A & B PASS)]
+  [ ] C1. Verify 700 x 700 x 250 mm box fit with zero forcing (CAD: 680.75 x 693.05 x 149.00 mm).
+  [ ] C2. Weigh complete dry airframe WITH real hook bonded (before ballast); enter into 03_Assembly/Balance.html.
+  [ ] C3. Confirm loaded X_CG = 38.0 +/- 0.5 mm (wing root LE = 0), Y_CG = 0 +/- 1 mm, mass ~ 41.5 g.
+  [ ] C4. Verify wing dihedral (3.0 deg/side), incidence (+2.0 deg), HT (+0.55 deg), zero warp, Fin 90 deg,
+          and Shoe sole angle (8.1 +/- 0.5 deg) & height (+/-0.3 mm) -> dh_vert in [72.2, 73.4] mm <= 75.0 mm.
+  [ ] C5. Gentle hand-launch glide test over soft indoor floor before any energized catapult test.

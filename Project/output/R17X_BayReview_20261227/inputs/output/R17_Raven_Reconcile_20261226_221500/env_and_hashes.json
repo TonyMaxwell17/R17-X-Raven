@@ -1,0 +1,22 @@
+{
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "numba": "0.62.1",
+  "llvmlite": "0.45.1",
+  "scipy": "1.16.3",
+  "pandas": "2.3.3",
+  "openblas_threads": "",
+  "hold_sha256": "0efc267e4fed6497ff630da928243eeb224c2bcde0f5b26fbc23799a04ddb47f",
+  "f5_files": 349,
+  "f5_changed": 0,
+  "inputs": {
+    "G_R4_x460_s40.npz": "a85cdf3cf1a3e3cf8e8c78edd078294157835f444bb05b3018df3e60f10fd794",
+    "G_rans_r4_it20_full_polar.csv": "b1d8c63bebf3bbc4f656e75cdfa1261324e912136a381bd46f75d70c24882ed6",
+    "G_contact3.py": "4f3dfb704bba883b98e9575e7bd322be72e3e56c357880ceb78526aacc2a2851",
+    "A_contact3.py": "2703a73f8c8be95626eb4135c5ae98222d2212500c8640274832df306242d356",
+    "G_exact.py": "671e7a3ebdfaa0d1e8e1e921af6fbe51511bd92619989e2051ce9c3293159dcb",
+    "G_cfg3.py": "72102ffb88f05f605f4d6444ec2aacf09d867cf57508a45a1cabcc60413eac8b",
+    "G_db_R17_V4_FINAL.npz": "8dd5b55cc35d4da6e40c9d1fcabbbe16ea413aeb708f41ce2614e24500a0e58e",
+    "G_db_R4A_iw15.npz": "3a5e91e7fdd632f06e86c1c8af1e619a45e403206385d4e6cf11729ef4cccfd0"
+  }
+}

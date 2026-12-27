@@ -1,0 +1,128 @@
+{
+  "recommended_config": "R4.1_final",
+  "wing": "AG03_C085, b=840mm, cr=150mm, s_break=165mm, ct=105mm, dihedral=3deg, washout=-2deg, iw=+2.0deg (100% unchanged from R4)",
+  "tail": "NACA0005 3mm M3, 280x50mm, it=+2.00deg (100% unchanged from R4; 9/9 direct 1.2mm SU2 polar)",
+  "changes_vs_R4": [
+    "ShoeL/ShoeR shifted +2.0 mm aft (shift=6.0 mm -> X=[116..134] mm, 2 mm inside Pad aft edge X=136 mm, sole angle 7.59 deg, aft roller margin 8.23 mm)",
+    "0.8 mm Birch wear cap bonded to bottom of B4 ShoeL/ShoeR (+0.185 g total, outer geometry unchanged -> raises bearing SF from 0.78x to >=3.0x balsa / >=6.0x birch)",
+    "BlockSPACE / ballast shifted 28 mm forward from X=-220 to X=-248 mm (inside existing BalanceBed X=[-259..-194]) -> saves 0.18 g ballast to pay for Birch wear cap",
+    "Target XCG adjusted +0.25 mm from 46.00 to 46.25 mm (ballast 1.693 g at X=-248 mm; field-adjustable 45.75..46.50 mm)",
+    "Mandatory manufacturing callout: PadL/R B2 grain MUST be spanwise (overhang bending SF 4.0x vs 0.60x chordwise)"
+  ],
+  "mass_g": 41.81238809510346,
+  "ballast_g": 1.613696531125644,
+  "x_ballast_mm": -248.0,
+  "cg_mm": [
+    46.25,
+    -0.0014045686036271612,
+    2.03308104009033
+  ],
+  "inertia_kgm2": [
+    [
+      0.0013285142299656611,
+      -2.1301090650873326e-10,
+      -5.055097935641463e-05
+    ],
+    [
+      -2.1301090650873326e-10,
+      0.0007728616627595435,
+      6.614282233439578e-10
+    ],
+    [
+      -5.055097935641463e-05,
+      6.614282233439578e-10,
+      0.0020819359154777917
+    ]
+  ],
+  "sm_pct": 7.223683353340685,
+  "LD_4deg": 5.639520521674478,
+  "metrics_2820": {
+    "name": "R4.1_final",
+    "n": 2820,
+    "mass_g": 41.81238809510346,
+    "bal_g": 1.613696531125644,
+    "x_cg": 46.25,
+    "z_cg": 2.03308104009033,
+    "an_deg": 7.570586913683288,
+    "xr_mm": 125.74367148989681,
+    "edge_mm": 8.256328510103188,
+    "sm_pct": 7.223683353340685,
+    "LD": 5.639520521674478,
+    "p10": 3.9568741690296436,
+    "p50": 4.435430875869316,
+    "p90": 4.874107869545694,
+    "deep": 57,
+    "steep": 1298,
+    "out": 57,
+    "fail": 0,
+    "rail": 0,
+    "roll_p95": 1.5680614014577252,
+    "J50_mNs": 8.43415355749537,
+    "tlast_ms": 15.0,
+    "jfront50_mNs": 1.3022924447509863,
+    "h6": 2,
+    "h9": 0,
+    "legacy12": 0,
+    "wins_vs_f5": 2251,
+    "dp10_vs_f5_cm": 10.62971275826139,
+    "dp50_vs_f5_cm": 9.68230917373818,
+    "wins_vs_r4": 2730,
+    "dp10_vs_r4_cm": 1.6287863307592243,
+    "dp50_vs_r4_cm": 1.1348401560301369,
+    "pin60": 0,
+    "pin35": 7,
+    "pin28": 308,
+    "short35": 129,
+    "ret35": 1426,
+    "ret35_90": 1378,
+    "upright": 372,
+    "early35": 12,
+    "late35": 15,
+    "over02_35": 5
+  },
+  "ci_95_vs_f5": {
+    "dP10_cm": [
+      9.345988279968887,
+      12.084661404446566
+    ],
+    "dP50_cm": [
+      8.574849257402072,
+      10.691193769986839
+    ]
+  },
+  "ci_95_vs_r4": {
+    "dP10_cm": [
+      1.372703927295068,
+      3.158388459290542
+    ],
+    "dP50_cm": [
+      0.9587698504746833,
+      1.4631254512799652
+    ]
+  },
+  "box_17_3": {
+    "nominal": 24.397111938556918,
+    "ang": [
+      -13.428536185969676,
+      0.8251385050155591,
+      44.77444013733353
+    ],
+    "t": [
+      300.069447865239,
+      293.7878164451082,
+      104.16006935414505
+    ],
+    "fix_0.5": 10.100859127945919,
+    "rec_0.5": 10.107126467835323,
+    "fix_1.0": 4.400938849819129,
+    "rec_1.0": 4.413504605203231
+  },
+  "compliant_roller_2820": {
+    "k50_p95_N": 1.5407348101443972,
+    "k50_max_N": 2.2963514670941443,
+    "k150_p95_N": 2.630962326149972,
+    "k150_max_N": 4.19679364850583,
+    "F_env_N": 6.295190472758745
+  },
+  "elapsed_s": 82.6
+}

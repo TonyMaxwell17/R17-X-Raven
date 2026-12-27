@@ -1,0 +1,152 @@
+
+-------------------------------------------------------------------------
+|    ___ _   _ ___                                                      |
+|   / __| | | |_  )   Release 8.6.0 "Harrier"                           |
+|   \__ \ |_| |/ /                                                      |
+|   |___/\___//___|   Suite (Computational Fluid Dynamics Code)         |
+|                                                                       |
+-------------------------------------------------------------------------
+| SU2 Project Website: https://su2code.github.io                        |
+|                                                                       |
+| The SU2 Project is maintained by the SU2 Foundation                   |
+| (http://su2foundation.org)                                            |
+-------------------------------------------------------------------------
+| Copyright 2012-2026, SU2 Contributors                                 |
+|                                                                       |
+| SU2 is free software; you can redistribute it and/or                  |
+| modify it under the terms of the GNU Lesser General Public            |
+| License as published by the Free Software Foundation; either          |
+| version 2.1 of the License, or (at your option) any later version.    |
+|                                                                       |
+| SU2 is distributed in the hope that it will be useful,                |
+| but WITHOUT ANY WARRANTY; without even the implied warranty of        |
+| MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+| Lesser General Public License for more details.                       |
+|                                                                       |
+| You should have received a copy of the GNU Lesser General Public      |
+| License along with SU2. If not, see <http://www.gnu.org/licenses/>.   |
+-------------------------------------------------------------------------
+
+
+Problem definition:
+
+Incompressible RANS equations.
+Turbulence model: Menter's SST
+Transition model: Langtry and Menter's transition (2009)
+Viscous and Inviscid flow: rho_ref, vel_ref, and temp_ref
+are based on the initial values, p_ref = rho_ref*vel_ref^2.
+Force coefficients computed using initial values.
+The reference area for force coeffs. is 0.0572625 m^2.
+The reference length for force coeffs. is 0.137976 m.
+The pressure is decomposed into thermodynamic and dynamic components.
+The initial value of the dynamic pressure is 0.
+Mach number: 0.011628, computed using the Bulk modulus.
+For external flows, the initial state is imposed at the far-field.
+Angle of attack (deg): 0, computed using the initial velocity.
+Side slip angle (deg): 0, computed using the initial velocity.
+Reynolds number per meter: 265193, computed using initial values.
+Reynolds number is a byproduct of inputs only (not used internally).
+SI units only. The grid should be dimensional (meters).
+No energy equation.
+-- Input conditions:
+Fluid Model: CONSTANT_DENSITY 
+Thermodynamic pressure not required.
+Viscosity Model: CONSTANT_VISCOSITY  
+Constant Laminar Viscosity: 1.81e-05 N.s/m^2.
+Laminar Viscosity (non-dim): 3.77083e-06
+Bulk modulus: 142000 Pa.
+Initial dynamic pressure: 0 Pa.
+Initial total pressure: 9.6 Pa.
+Initial density: 1.2 kg/m^3.
+Free-stream velocity: (4, 0, 0) m/s. Magnitude: 4 m/s.
+Initial laminar viscosity: 1.81e-05 N.s/m^2.
+Initial turb. kinetic energy per unit mass: 1.176e-05 m^2/s^2.
+Initial specific dissipation: 0.779669 1/s.
+-- Reference values:
+Reference pressure: 19.2 Pa.
+Reference density: 1.2 kg/m^3.
+Reference velocity: 4 m/s.
+Reference length: 1 m.
+Reference viscosity: 4.8 N.s/m^2.
+-- Resulting non-dimensional state:
+Mach number (non-dim): 0.011628
+Reynolds number (per m): 265193
+Initial pressure (non-dim): 0
+Initial density (non-dim): 1
+Initial velocity (non-dim): (1, 0, 0). Magnitude: 1
+Initial viscosity (non-dim): 3.77083e-06
+Initial turb. kinetic energy (non-dim): 7.35e-07
+Initial specific dissipation (non-dim): 0.194917
+
+
+Forces breakdown:
+
+Center of Pressure: X=0.200253Z+0.060469 m.
+
+NOTE: Multiply forces by the non-dimensional factor: 0.028631, and the reference factor: 19.200000
+to obtain the dimensional force.
+
+Total CL:       0.156912 | Pressure (  100%):    0.156949 | Friction (    0%):   -0.000037 | Momentum (    0%):    0.000000
+Total CD:       0.031422 | Pressure (   93%):    0.029440 | Friction (    6%):    0.001982 | Momentum (    0%):    0.000000
+Total CSF:      0.013751 | Pressure (   99%):    0.013716 | Friction (    0%):    0.000035 | Momentum (    0%):    0.000000
+Total CL/CD:    4.993676 | Pressure (  106%):    5.331090 | Friction (    0%):    0.000000 | Momentum (    0%):    0.000000
+Total CMx:      0.201232 | Pressure (  100%):    0.201268 | Friction (    0%):   -0.000035 | Momentum (    0%):    0.000000
+Total CMy:     -0.016256 | Pressure (  101%):   -0.016422 | Friction (   -1%):    0.000167 | Momentum (    0%):    0.000000
+Total CMz:      0.003144 | Pressure (  175%):    0.005523 | Friction (  -75%):   -0.002379 | Momentum (    0%):    0.000000
+Total CFx:      0.031422 | Pressure (   93%):    0.029440 | Friction (    6%):    0.001982 | Momentum (    0%):    0.000000
+Total CFy:      0.013751 | Pressure (   99%):    0.013716 | Friction (    0%):    0.000035 | Momentum (    0%):    0.000000
+Total CFz:      0.156912 | Pressure (  100%):    0.156949 | Friction (    0%):   -0.000037 | Momentum (    0%):    0.000000
+
+
+Surface name: wing
+
+Total CL    (  102%):    0.160711 | Pressure (  100%):    0.160730 | Friction (    0%):   -0.000019 | Momentum (    0%):    0.000000
+Total CD    (   89%):    0.027984 | Pressure (   94%):    0.026545 | Friction (    5%):    0.001439 | Momentum (    0%):    0.000000
+Total CSF   (  -43%):   -0.005983 | Pressure (  100%):   -0.006001 | Friction (    0%):    0.000018 | Momentum (    0%):    0.000000
+Total CL/CD (  115%):    5.743059 | Pressure (  105%):    6.055046 | Friction (    0%):   -0.013002 | Momentum (    0%):    0.000000
+Total CMx   (  104%):    0.210755 | Pressure (  100%):    0.210778 | Friction (    0%):   -0.000023 | Momentum (    0%):    0.000000
+Total CMy   (  150%):   -0.024522 | Pressure (  100%):   -0.024618 | Friction (    0%):    0.000096 | Momentum (    0%):    0.000000
+Total CMz   (-1387%):   -0.043621 | Pressure (   94%):   -0.041424 | Friction (    5%):   -0.002197 | Momentum (    0%):    0.000000
+Total CFx   (   89%):    0.027984 | Pressure (   94%):    0.026545 | Friction (    5%):    0.001439 | Momentum (    0%):    0.000000
+Total CFy   (  -43%):   -0.005983 | Pressure (  100%):   -0.006001 | Friction (    0%):    0.000018 | Momentum (    0%):    0.000000
+Total CFz   (  102%):    0.160711 | Pressure (  100%):    0.160730 | Friction (    0%):   -0.000019 | Momentum (    0%):    0.000000
+
+Surface name: htail
+
+Total CL    (   -2%):   -0.003441 | Pressure (   99%):   -0.003426 | Friction (    0%):   -0.000015 | Momentum (    0%):    0.000000
+Total CD    (    3%):    0.001122 | Pressure (   67%):    0.000759 | Friction (   32%):    0.000363 | Momentum (    0%):    0.000000
+Total CSF   (    1%):    0.000146 | Pressure (   94%):    0.000138 | Friction (    5%):    0.000008 | Momentum (    0%):    0.000000
+Total CL/CD (  -61%):   -3.066493 | Pressure (  147%):   -4.515197 | Friction (    1%):   -0.042176 | Momentum (    0%):    0.000000
+Total CMx   (    0%):   -0.001337 | Pressure (   99%):   -0.001328 | Friction (    0%):   -0.000009 | Momentum (    0%):    0.000000
+Total CMy   (  -41%):    0.006813 | Pressure (   99%):    0.006753 | Friction (    0%):    0.000060 | Momentum (    0%):    0.000000
+Total CMz   (   -9%):   -0.000299 | Pressure (   36%):   -0.000110 | Friction (   63%):   -0.000189 | Momentum (    0%):    0.000000
+Total CFx   (    3%):    0.001122 | Pressure (   67%):    0.000759 | Friction (   32%):    0.000363 | Momentum (    0%):    0.000000
+Total CFy   (    1%):    0.000146 | Pressure (   94%):    0.000138 | Friction (    5%):    0.000008 | Momentum (    0%):    0.000000
+Total CFz   (   -2%):   -0.003441 | Pressure (   99%):   -0.003426 | Friction (    0%):   -0.000015 | Momentum (    0%):    0.000000
+
+Surface name: vtail
+
+Total CL    (    0%):    0.000115 | Pressure (  100%):    0.000115 | Friction (    0%):   -0.000000 | Momentum (    0%):    0.000000
+Total CD    (    3%):    0.001101 | Pressure (   95%):    0.001052 | Friction (    4%):    0.000050 | Momentum (    0%):    0.000000
+Total CSF   (  129%):    0.017803 | Pressure (   99%):    0.017795 | Friction (    0%):    0.000008 | Momentum (    0%):    0.000000
+Total CL/CD (    2%):    0.104219 | Pressure (  104%):    0.109177 | Friction (    0%):   -0.000914 | Momentum (    0%):    0.000000
+Total CMx   (   -3%):   -0.008029 | Pressure (   99%):   -0.008025 | Friction (    0%):   -0.000004 | Momentum (    0%):    0.000000
+Total CMy   (   -1%):    0.000226 | Pressure (   89%):    0.000203 | Friction (   10%):    0.000023 | Momentum (    0%):    0.000000
+Total CMz   ( 1222%):    0.038445 | Pressure (   99%):    0.038430 | Friction (    0%):    0.000015 | Momentum (    0%):    0.000000
+Total CFx   (    3%):    0.001101 | Pressure (   95%):    0.001052 | Friction (    4%):    0.000050 | Momentum (    0%):    0.000000
+Total CFy   (  129%):    0.017803 | Pressure (   99%):    0.017795 | Friction (    0%):    0.000008 | Momentum (    0%):    0.000000
+Total CFz   (    0%):    0.000115 | Pressure (  100%):    0.000115 | Friction (    0%):   -0.000000 | Momentum (    0%):    0.000000
+
+Surface name: fuselage
+
+Total CL    (    0%):   -0.000472 | Pressure (   99%):   -0.000470 | Friction (    0%):   -0.000002 | Momentum (    0%):    0.000000
+Total CD    (    3%):    0.001215 | Pressure (   89%):    0.001085 | Friction (   10%):    0.000130 | Momentum (    0%):    0.000000
+Total CSF   (   12%):    0.001785 | Pressure (   99%):    0.001783 | Friction (    0%):    0.000002 | Momentum (    0%):    0.000000
+Total CL/CD (   -7%):   -0.388752 | Pressure (  111%):   -0.433079 | Friction (    4%):   -0.019030 | Momentum (    0%):    0.000000
+Total CMx   (    0%):   -0.000158 | Pressure (   99%):   -0.000158 | Friction (    0%):   -0.000000 | Momentum (    0%):    0.000000
+Total CMy   (   -7%):    0.001227 | Pressure (  101%):    0.001240 | Friction (   -1%):   -0.000012 | Momentum (    0%):    0.000000
+Total CMz   (  274%):    0.008620 | Pressure (  100%):    0.008627 | Friction (    0%):   -0.000007 | Momentum (    0%):    0.000000
+Total CFx   (    3%):    0.001215 | Pressure (   89%):    0.001085 | Friction (   10%):    0.000130 | Momentum (    0%):    0.000000
+Total CFy   (   12%):    0.001785 | Pressure (   99%):    0.001783 | Friction (    0%):    0.000002 | Momentum (    0%):    0.000000
+Total CFz   (    0%):   -0.000472 | Pressure (   99%):   -0.000470 | Friction (    0%):   -0.000002 | Momentum (    0%):    0.000000
+

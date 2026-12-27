@@ -1,0 +1,129 @@
+R17 独立工程复算指令 ｜ UNNC AERO1004 · Group 04 ｜ 以 R16-F5 FINAL 为对照
+
+请直接执行以下复算，提交中文结论、图表、数据和可重跑代码。既有方案只是待检验假设，允许推翻。无需让我选型，不要把任务停在建议或计划。本轮只做可行性与优化决策，不覆盖 F5，不改学校挂钩，不发布可切割或可上架的飞行件。
+
+一、要回答的问题
+
+老师已允许整机斜放。飞机在完整飞行状态下，不拆翼、不折叠、不压弯，能否利用 700 × 700 × 250 mm 检验盒的水平对角线和高度，把 F5 的主翼有效加长？在同一发射条件、真实材料、配重、结构强度与气动误差下，能否同时改善轨端首触距离的中位数和低分位，并控制离架、过顶点、触地风险？最终只推荐一个可继续深化的 R17 基准，证据不够时明确保留 F5 和最关键的未决项。10 m 是挑战目标，禁止为它调整口径。
+
+二、本机入口与只读边界
+
+PowerShell 可直接执行以下准备命令。新建带时间戳的独立目录，所有新文件、缓存、日志与求解器工作目录都落在这里。原件仅作输入。
+
+$ErrorActionPreference = 'Stop'
+$P = 'C:\Users\18008\Desktop\Aerospace\Project'
+$F = Join-Path $P 'output\R16F5_FINAL'
+$A = Join-Path $F '04_Analysis'
+$F4 = Join-Path $P 'output\R16F4_FINAL\04_Analysis'
+$Raw = Join-Path $P 'output\R16F5_WORK\04_Analysis\f5_pts_raw.csv'
+$Old = Join-Path $P 'output\R17_fit'
+$Run = Join-Path $P ('output\R17_Independent_' + (Get-Date -Format 'yyyyMMdd_HHmmss_fff'))
+$Py = 'C:\Users\18008\anaconda3\python.exe'
+$VSP = 'C:\Users\18008\Desktop\Aerospace\OpenVSP-3.57.1-win64'
+$XF = 'C:\Users\18008\Desktop\Aerospace\XFOIL6.99\xfoil.exe'
+New-Item -ItemType Directory -Path $Run | Out-Null
+Set-Location -LiteralPath $Run
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+$env:MPLCONFIGDIR = Join-Path $Run 'mplcache'
+$env:NUMBA_CACHE_DIR = Join-Path $Run 'numba_cache'
+$F,$A,$F4,$Raw,$Old,$Py,$XF,"$VSP\vspscript.exe","$VSP\vspaero.exe","$A\F5pts.npz","$F\01_CAD\R16F5_FINAL.step" | ForEach-Object { [pscustomobject]@{Path=$_; Exists=(Test-Path -LiteralPath $_)} }
+& $Py -c "import sys,numpy,scipy,pandas,numba;print(sys.executable,sys.version,numpy.__version__,scipy.__version__)"
+Get-ChildItem -LiteralPath $F -File -Recurse | Get-FileHash -Algorithm SHA256 | Export-Csv -LiteralPath "$Run\baseline_before.csv" -NoTypeInformation -Encoding UTF8
+
+• 先看 $P\AGENTS.md。默认只做受影响工况，使用已有 CAD 做审查，不对原件执行重建。不要在 FINAL / WORK / F4 里运行会回写的历史流水线。复制脚本也要审查相对路径、绝对输出和 import 副作用。完工后对 F5 做同口径哈希差异检查。
+• 工具路径存在不代表求解成功。记录实际调用的程序、版本、命令、输入哈希、退出码、日志、收敛情况。SolidWorks 2026 可用时只读打开副本检查装配和测量，避免保存回原件。不能调用的工具不要声称已运行。
+
+三、资料索引（变量均为上面的绝对路径）
+
+课程原文，优先于旧报告或聊天推测
+$P\Materials\2627_AERO1004_Sem1 Launch Presentation.pdf    第12页起核对检验盒、完整飞态、试验与计距条款
+$P\Materials\UNNC_Week1_Project Materials Budget Costs.pdf
+$P\Materials\2223 MMME1050 Project cheat sheet 04 - Design, Materials Manufacturing Costs.pdf    历史参考，有冲突以当届要求为准
+$P\Materials\Week1_Cheat sheet 01 - Aerodynamics.pdf
+$P\Materials\Week1_Cheat sheet 02 - Mass Balance Controls Stability.pdf
+$P\Materials\Week1_Cheat sheet 03 - Structure.pdf
+$P\Airfoil\AG03.dat    核对归一化、弯度、厚度与几何实际采用的 main.dat 是否一致
+
+F5 总装与加工
+$F\01_CAD\R16F5_FINAL.SLDASM    保持同目录 SLDPRT 引用
+$F\01_CAD\R16F5_FINAL.step    整机外形第二来源
+$F\01_CAD\R16F5_Wing.step、R16F5_Body.step、R16F5_HT.step、R16F5_VT.step、R16F5_HookREF.step
+$F\02_Manufacturing\R16F5_1to1.pdf、layout.csv、Stock.csv、B1.dxf、B2.dxf、B4.dxf、M5.dxf、P2.dxf
+$F\03_Assembly\BOM.csv、Assembly.txt、Balance.html、Box.png、CG_Rail.png
+$F\05_Report\R16F5_FINAL.html、Freeze.csv、Preflight.txt、Changelog_F4_to_F5.md、SHA256.txt
+$P\output\R16F5_FINAL.zip    备份，仅在需要时核对版本
+
+F5 数据和算法，以下均位于 $A
+• README.txt、f5_config.py、f5_mass.py、mass5.json、state5.txt、f5_sw_parts.csv、F5pts.npz、native\F5_Update.cs。
+• 原始点表用上面的 $Raw。FINAL 缺少 f5_mass.py 所引用的同名 CSV。已核对 WORK 的该表与 FINAL 的 F5pts.npz 共 2840 点、67 个零件标识，坐标逐项相同。仍应运行本次检查，二者来自同一数据源，不能充当两次独立 CAD 验证。f5_mass.py 还引用 $P\output\R16F4_FINAL\03_Assembly\BOM.csv。
+• f5_flight.py、f5_analysis.py、f5_mc_attribution.py、samples.csv、F5_MC.csv、F5_stats.csv、summary_f5.csv、F5_trace.csv、cases_f5.csv、modes_f5.csv、sensitivity_f5.csv、f5_attribution.csv。
+• new.npz、polar4\model.vspscript、polar4\main.dat、polar4\HT.dat、polar4\model.polar、polar4\model.lod、slope4\、side4\、negative\、xf\。旧库生成方式参考 $F4\solve4.py、polar_table.py、xf.py、flight6.py。审查其几何、参考点、列索引和经验修正。
+• f5_contact.py、hook_pin_gauge_spec.csv、reaction_f5.csv、impulse_f5.csv、pin_datum_sensitivity_f5.csv、F5_clearance.csv、F5_all.csv、f5_shoe_audit.py、shoe_audit_f5.csv。
+• f5_structure.py、loads_f5.csv、critical_span_f5.csv、pitch_f5.csv、f5_manufacturing.py。
+
+上一轮初算，仅在独立几何结果保存后对照
+$Old\R17_fit.py    上一轮点云外推及粗略质量模型，含内嵌快照
+$Old\R17_Box.html    交互装盒示意
+$Old\R17_Fit.png    840 mm 斜放对比
+不要把这三份当作 R17 完整 CAD 或实飞结果。复现旧算法时显式传入 FINAL 的点云，命令如下。
+& $Py "$Old\R17_fit.py" "$A\F5pts.npz" | Tee-Object -FilePath "$Run\previous_fit_log.txt"
+
+四、硬约束、基准和证据等级
+
+1. 现有要求为常规单翼，完整装盒，学校材料，成本不超过 100 RMB，团队质量上限 60 g，无主动控制，机体全胶接，无螺栓、螺母或机械紧固件。保留 Group 04 机侧 42 × 10 mm 标识区、学校 3D 打印标准挂钩、可重复使用、静载与静平衡。称重配重块必须装得进、固定得住。飞行件、胶、膜、标识、挂钩及配重全部计重。滑车销与发射架不计。把课程条款、团队设计目标、脚本假设、待测项目分列。
+2. F5 展开翼展 694 mm，水平投影约 693.05 mm，AG03，弦长 155 mm，安装角 +2°，上反 3°。平尾 286 × 52 × 3.80 mm，安装角 +0.55°，名义尾臂 270 mm。垂尾根弦 56、梢弦 48、高 112 mm。外包络约 680.75 × 693.05 × 149 mm。以 CAD 确认可疑量，别混用早期 F/F4 版本。
+3. F5 未独立配重质量约 38.3061 g，已经含估计校钩 1.00 g、胶 1.95 g 和标识 0.04 g。独立配重约 3.2040 g，中心 X=-220 mm。起飞约 41.5102 g，xCG=38.0 mm，zCG≈0.287 mm，Iyy≈8.86119×10^-4 kg·m²。此处均为设计数据，重心目标 ±0.5 mm。坐标先验 X 向尾、Z 向上，先对照 CAD 与动力学轴转换。
+4. 导轨 17.4° 为名义角，17.0° 为敏感性检查，速度 3.5 / 4.0 / 4.5 m/s，轨端上沿 1.05 m。不要换成水平离架、低架高度或更高速度。F5 代码用 cond_height 和轨端后移 0.340 m、法向参数 0.116 m，须画图验证这两个长度的方向及投影。不要把轨高、CG 高、实际脱钩位置混为一谈。复现与纠正两套口径分开，修正时 F5/R17 要同改。
+5. 原程序初始机身俯仰 θ=γ−8.1°，若速度沿轨、无风且安装角 +2°，则 θ=9.3°，主翼几何迎角约 −6.1°。校核代码符号、零升力角及实际脱架速度方向。装盒侧倾绝不带入飞行。q0=0 只是参考，无法根据未知校钩时序保证。
+
+五、按以下顺序执行，上一阶段失败时继续能独立完成的检查，不对无效构型做昂贵计算
+
+A. 盲算整机装盒，先不读取旧 R17 结论
+
+• 从 F5 STEP 或 SolidWorks 副本独立提取边界。可用精确支撑极值、经验证的三角化或分段截面。另读 NPZ 的 p 和 id 交叉检查单位、原点、左右翼、零件集合及极值。缺少 STEP 解析能力时用独立的翼型截面放样加 F5 非翼点，明确证据等级。
+• 基线先锁住机身、尾翼、翼根、主梁位置、挂钩、后托鞋与内翼，沿 3° 上反角向外延长，不缩放整机。重点检查 Y=±160 mm 对应的实际站位，投影与沿翼面距离分开。检验所有翼尖、包边、接头、机头、垂尾、平尾、挂钩、托鞋，报告各面限制部件。新翼肋和梁不能靠任意拉伸实体替代制造几何。
+• 内部比较 694 原型、820/840/850 等弦翼。再将 860 与 900 mm 作为边界验证，最后每侧 80 mm 分别从 155 线性收至 115/105 mm，关于半弦线收尖。检查真实转折截面、翼尖梁高、后掠定义、外翼 Re 和扭转。先做几何与成本淘汰，无需给每个版本都跑 CFD。
+• 对每个姿态 R 计算整个点集在各轴的 max(Rp)−min(Rp)，并求可行平移区间。单面留量 g 时须满足 g−min(Rp) ≤ t ≤ 盒内尺寸−g−max(Rp)。不把 CG 固定在盒中心，不旋转整机原轴对齐大长方体代替真实飞机。独立用粗网格、多起点局部优化或支撑函数搜索，逐步加密，在完整点集复核。列明角度次序、3×3 矩阵、平移、六面最小净距及限制点。
+• 给出每面 0、5、10 mm 名义留量对应的最大可行翼展。5 mm 为工程目标，不能写作课程规定。固定名义平移后检查三轴各 0、±0.5° 和各 0、±1° 的组合，再单独叠加摆位平移、胶缝、包边、上反角误差、翼尖翘曲和自重变形。27 点抽样不能代替连续公差保证。若实物箱只有顶面敞开，验证固定姿态竖直放入及取出，注明盒口和把手等未知障碍。
+• 保存 independent_fit.csv 后才运行旧脚本。解释差异，严禁用历史数字作为拟合目标。若仅点云外推通过，状态写“几何初筛通过”。
+
+B. 质量、结构、材料与工艺
+
+• 按新翼肋真实站位、开槽、梁截面、接头、翼尖、蒙皮展开面积及胶量重建逐件 BOM。先复现旧估算，再计入真实加强及配重。每个版本解质量、一阶矩与全惯量张量。配重 m_b=m_dry(x_dry−x_target)/(x_target−x_block)，检查正值、密度、实装净空、封盖与胶量。原舱名义 36 × 12 × 12 mm，按内净空验证。先用 xCG=38 对照，后按新的中性点、静裕度与动态结果重新配平，不强行维持 38。
+• 验证薄翼主梁净高、肋槽剩余桥厚、左右装配、防扭、根部连接、托鞋到梁的载荷路径。先用均布载荷 M_root=nWb/8、相同 EI 下挠度比例约 (m/m0)(b/b0)^3 作量级检查，再用真实展向载荷、翼自重及课程静载边界复算弯曲、剪切、挠度、扭转和胶接。3g 是历史筛查工况，课程测试载荷另查原文。材料强度和 E 要有来源或区间，报告最小裕度及需要试片验证处。
+• F5 Stock.csv 的 B1/B2/B4 板为 1000 × 100 mm，P2 为 460 × 457，M5 为 900 × 500，EasyCoat 为 1000 × 600。按木纹、刀缝、工艺边距和实际片数排料，原排料间距 2.5 mm，留边 2 mm。重新检查覆膜单片长度和包边，按采购张数计钱，按上机用量计重。禁止靠未批准的碳条等新增材料过关。若必须加强，更新质量、CG、惯量、装盒和成本后再算飞行。
+
+C. 独立气动与稳定性
+
+• 先复现 F5 基准。f5_flight.py 中 694、0.694、0.000694、0.10757、0.155、0.277、固定侧向导数、速率归一化和结构载荷等均需追踪其物理含义。P[6] 在原配置中是平尾展长 286 mm，不可直接改成主翼翼展。审查全部脚本中的固定面积、参考弦、翼展、力矩点、惯量、着地点云、尾臂及单位。为新模型建立独立命名参数，禁止全局文本替换。
+• new.npz 是原几何的三维数据库。R17 改翼展、展向载荷、梢根比或尾翼后不得沿用原三维结果。以独立升力线或 VLM 作低成本初筛，若可用，再由 VSPAERO 为 F5 对照及入围 R17 重算必要纵向、尾翼下洗、局部载荷、侧滑和关键动态导数。检查 model.vspscript 的半展、弦长、扭转、参考面积与实际生成几何。每个几何使用空白工作目录，避免旧 model.polar 存在时跳过。polar_table.py 中的固定条带数、角度索引、0.3 差分及阻力缩放须逐项核实。记录网格敏感性，只对关键点加密。
+• Re=Vc/ν，按各截面和轨迹最低速度计算，覆盖低速过顶点及翼尖。二维 AG03 极线仅在几何、Re、Ncrit、转捩条件和收敛均相符时复用，优先检查 xf 下已有 Re 20000/29000/41105/50000 数据。缺口仅补关键点。XFOIL 不收敛须保留失败标记，VLM 不直接给出真实失速，不能把 cl,max 的乐观外推、动态延迟或未验证的减阻当成确定收益。
+• 分解型面、诱导、机身、尾翼、挂钩、托鞋及配平阻力。核对 F5 的 0.008 与 0.004 是否已合并进 0.012。未改外形的附件优先保持等效阻力面积 CdA，不能换了参考面积就凭空减阻。报告同速、同载荷因数的诱导阻力变化及全机总阻力变化，两者都不能直接换算成航程增益。
+• 统一 MAC、投影面积或展开面积口径，重算中性点、SM、Cmα、Cmq、CLtrim、尾翼容积、方向稳定性及短周期/长周期响应。分开报告原尾原 CG、同构型重配平、必要结构加强后的增益。若仍不合格，只做必要的尾臂、平尾角或 CG 局部调整并回算，禁止无限派生版本。
+
+D. 发射接口及飞行复核
+
+• F5 估计共销作用点 X=−182、Z=−32 mm，后托 X=126、Y=±160 mm。由三维接触点反算沿轨间距、支柱竖直差、机身相对轨道的角度。不能硬套旧 420 mm 或把柱差直接当迎角。检查 hook_pin_gauge_spec.csv 的 G1–G8，区分销上缘与销中心、开口方向、直降或翻转、回弹、托架顶面及后滚轮。钩体为占位，当前资料不能证明实物净空。几何样本占比不作事故概率。
+• 以新质量、惯量、重心、速度相关气动力重新解支反力。单向承托 N≥0，若求解需要负反力则切换接触状态并重算，不能只截断后继续使用原姿态。上槽壁约束需实物证据。追踪脱钩前后冲量、角速度与残余刮碰。不能确定时分开给“假定干净离架的条件结果”和“尚未验证的接口风险”，不臆造分布或实测值。
+• 先跑 3.5/4.0/4.5 m/s × 17.0°/17.4° 匹配工况。用独立纵向模型复核量级，再对入围型号用完整六自由度和真实接地几何。重点放大前 0–0.5 s，输出 V、γ、θ、机身迎角、翼段有效迎角、q、CL、CD、Cm、局部升力裕度、最低速度、顶点、恢复时间、首触部件及着陆速度。结合俯仰阻尼与失速持续时间检查过顶点后能否改平。
+• 对全机变换后的最低点做触地事件插值，记录首触点沿轨道水平投影方向的距离。分清原脚本 rangeCG（从初始重心水平位置量到首触点）、cgTravel（重心位移）和 scoreRail（从轨端基准量到首触点）。主表优先用 scoreRail，并与当届课程计距定义核对。装盒姿态不得进入飞行、触地或惯量计算。
+• 对照能量变化、速度和高度单位、阻力功、极线越界、数值积分步长。关键标称与最坏点将 0.002 s 步长减半复核。保留失败、越界及触地异常的原始记录，说明处置，不只统计成功样本。
+• 前述筛查通过后，仅对最终入围设计与 F5 用 samples.csv 同一 3000 行配对。若原样本不含某项不确定性，另列敏感性分支，不私改样本。用共同模型比较 F5 和 R17，保留旧 F5 作为回归基准。输出 P10/P50/P90、均值、配对增量分布、模型内超过 6/7/8/10 m 的频次，以及 liftLimit、globalProxy、outside、dive、fail 的定义、计数和变化。区分样本统计不确定性、模型系统误差和实飞未知量。
+
+六、对照值与判定
+
+以下是旧结果，独立计算后才使用，不能用于校准未知参数。
+• F5 旧 3000 组 scoreRail 平均 5.54099 m，P10/P50/P90 为 4.95095/5.53930/6.13170 m。rangeCG 平均 5.86543 m。liftLimit 876、globalProxy 18、outside 20、dive 40。旧程序数值复现与新模型物理纠偏应分成两张表。
+• 旧 840 等弦方案先绕机体 X 侧倾 15°，再绕盒 Z 转 45°，俯仰 0°。旧坐标原点平移约 [291.16,298.22,103.25] mm，包络约 681.52 × 683.50 × 228.79 mm，最小单面 8.25 mm。仅水平转 45° 时约 702.69 × 702.69 × 149 mm，超限。旧三维搜索在每面 5 mm 余量下得到约 853.75 mm，未经全局最优证明。
+• 旧估计 840 方案翼面 13.02 dm²，展开口径 AR≈5.42，含新增四片翼肋及补配重、未加强时约 47.12 g。旧简化模型给出诱导阻力比 0.8795、翼尖挠度比 2.013。这些都不是整机气动或强度验收结论。旧脚本 mass(840) 的四片肋和质量缩放只针对该点，不能直接外推至任意翼展。
+• 决策排序为课程合规及可制造性、离架与过顶点风险、低分位航程、中位航程。只有当同口径 P10 与 P50 有可靠增益、风险未明显恶化、增益经受住结构增重和合理气动扰动时，才推荐替换 F5。若名义提升被误差淹没，应如实下结论。不能凭装盒或理想离架通过解除 F5 的 HOLD。
+
+七、交付
+
+全部写到 $Run，至少包含以下内容。
+1. README.md、可单命令重跑的 run.ps1、源代码、输入清单与版本哈希、求解器日志、F5 原件前后差异。
+2. independent_fit.csv、装盒变换矩阵与六面余量、三视图和限制点、公差结果、可供 CAD 复现的参数表。
+3. 新 BOM、成本、配重与惯量、主梁/胶接/排料检查表、气动数据来源与有效范围、接口风险表。
+4. F5 与 R17 同口径配对数据、关键轨迹和风险图，明确区分实际运行、解析估算、未验证项。工具不可用时说明受影响的具体结论，完成其余部分，禁止生成假结果。
+5. 中文报告开头用一句话决定是否值得进入 R17 详细设计。给出唯一建议几何、质量、配重位置、装盒姿态、可复算的航程差、首要失效模式与下一项最有价值的实测。若证据不足，直接说明不确定性。不要替团队发送邮件或改变任何制造放行状态。

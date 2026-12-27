@@ -1,0 +1,124 @@
+﻿board,part,piece,label,purpose,blank_U_mm,blank_V_mm,note,x_mm,y_mm,seq
+B1,Taper,1,Taper/left,flight,180,25,展开估算 left,2.0,2.0,1
+B1,Taper,2,Taper/right,flight,180,25,展开估算 right,184.5,2.0,2
+B1,SideL,1,SideL,flight,528,22,纹沿 U，斜面修齐,367.0,2.0,3
+B1,SideR,1,SideR,flight,528,22,纹沿 U，斜面修齐,367.0,26.5,4
+B1,Bay_Side,1,Bay_Side/1,reserve,102,22,,2.0,29.5,5
+B1,Bay_Side,2,Bay_Side/2,reserve,102,22,,106.5,29.5,6
+B1,Taper,3,Taper/floor,flight,180,20,展开估算 floor,211.0,51.0,7
+B1,Taper,4,Taper/top,flight,180,20,展开估算 top,393.5,51.0,8
+B1,Belly,1,Belly,flight,514,18,纹沿 U，斜面修齐,2.0,73.5,9
+B1,DeckWing,1,DeckWing,flight,238,18,纹沿 U，斜面修齐,576.0,51.0,10
+B1,DeckSeal,1,DeckSeal,flight,234,18,纹沿 U，斜面修齐,576.0,71.5,11
+B1,Bay_Skin,1,Bay_Skin/1,reserve,102,18,,211.0,29.5,12
+B1,Bay_Skin,2,Bay_Skin/2,reserve,102,18,,816.5,51.0,13
+B1,BalanceBed,1,BalanceBed,flight,67,18,纹沿 U，斜面修齐,897.5,2.0,14
+B1,Bay_Bed,1,Bay_Bed,reserve,67,18,,897.5,22.5,15
+B1,5N_Belly,1,5N_Belly,reserve,66,18,,921.0,43.0,16
+B1,Bow2,1,Bow2,flight,51,18,纹沿 U，斜面修齐,921.0,63.5,17
+B1,Bow0,1,Bow0,flight,18,18,纹沿 U，斜面修齐,967.0,2.0,18
+B1,Bow1,1,Bow1,flight,14,18,纹沿 U，斜面修齐,967.0,22.5,19
+B1,Lap_test,1,Lap_test/1,reserve,42,14,三组搭接片,315.5,29.5,20
+B1,Lap_test,2,Lap_test/2,reserve,42,14,三组搭接片,2.0,54.0,21
+B1,Lap_test,3,Lap_test/3,reserve,42,14,三组搭接片,46.5,54.0,22
+B1,Lap_test,4,Lap_test/4,reserve,42,14,三组搭接片,91.0,54.0,23
+B1,Lap_test,5,Lap_test/5,reserve,42,14,三组搭接片,135.5,54.0,24
+B1,Lap_test,6,Lap_test/6,reserve,42,14,三组搭接片,812.5,71.5,25
+B1,FinKey,1,FinKey,flight,22,12,纹沿 U，斜面修齐,180.0,54.0,26
+B1,Check_B1,1,Check_B1,reserve,40,10,切缝、密度或缩率参考,857.0,71.5,27
+B2,WL_Rib00,1,WL_Rib00,flight,138,12,纹沿 U,2.0,2.0,28
+B2,WL_Rib01,1,WL_Rib01,flight,138,12,纹沿 U,2.0,16.5,29
+B2,WL_Rib02,1,WL_Rib02,flight,138,12,纹沿 U,2.0,31.0,30
+B2,WL_Rib03,1,WL_Rib03,flight,138,12,纹沿 U,2.0,45.5,31
+B2,WL_Rib04,1,WL_Rib04,flight,138,12,纹沿 U,2.0,60.0,32
+B2,WL_Rib05,1,WL_Rib05,flight,138,12,纹沿 U,2.0,74.5,33
+B2,WR_Rib00,1,WR_Rib00,flight,138,12,纹沿 U,142.5,2.0,34
+B2,WR_Rib01,1,WR_Rib01,flight,138,12,纹沿 U,142.5,16.5,35
+B2,WR_Rib02,1,WR_Rib02,flight,138,12,纹沿 U,142.5,31.0,36
+B2,WR_Rib03,1,WR_Rib03,flight,138,12,纹沿 U,142.5,45.5,37
+B2,WR_Rib04,1,WR_Rib04,flight,138,12,纹沿 U,142.5,60.0,38
+B2,WR_Rib05,1,WR_Rib05,flight,138,12,纹沿 U,142.5,74.5,39
+B2,10N_Rib045,1,10N_Rib045/1,reserve,138,12,,283.0,2.0,40
+B2,10N_Rib045,2,10N_Rib045/2,reserve,138,12,,283.0,16.5,41
+B2,DoublerL,1,DoublerL,flight,162,10,纹沿 U,283.0,31.0,42
+B2,DoublerR,1,DoublerR,flight,162,10,纹沿 U,283.0,43.5,43
+B2,WL_Rib06,1,WL_Rib06,flight,131,12,纹沿 U,283.0,56.0,44
+B2,WR_Rib06,1,WR_Rib06,flight,131,12,纹沿 U,283.0,70.5,45
+B2,WL_Rib07,1,WL_Rib07,flight,124,11,纹沿 U,283.0,85.0,46
+B2,WR_Rib07,1,WR_Rib07,flight,124,11,纹沿 U,409.5,85.0,47
+B2,TailSpar,1,TailSpar,flight,270,5,纹沿 U,2.0,89.0,48
+B2,WL_Rib08,1,WL_Rib08,flight,116,11,纹沿 U,416.5,56.0,49
+B2,WR_Rib08,1,WR_Rib08,flight,116,11,纹沿 U,416.5,69.5,50
+B2,WL_Rib09,1,WL_Rib09,flight,109,11,纹沿 U,423.5,2.0,51
+B2,WR_Rib09,1,WR_Rib09,flight,109,11,纹沿 U,423.5,15.5,52
+B2,WL_Rib10,1,WL_Rib10,flight,101,10,纹沿 U,447.5,29.0,53
+B2,WR_Rib10,1,WR_Rib10,flight,101,10,纹沿 U,447.5,41.5,54
+B2,SeatL,1,SeatL,flight,136,7,纹沿 U,535.0,2.0,55
+B2,SeatR,1,SeatR,flight,136,7,纹沿 U,535.0,11.5,56
+B2,WL_Rib11,1,WL_Rib11,flight,94,10,纹沿 U,535.0,54.0,57
+B2,WR_Rib11,1,WR_Rib11,flight,94,10,纹沿 U,535.0,66.5,58
+B2,5N_Shim,1,5N_Shim,reserve,40,20,,551.0,21.0,59
+B2,BoomGusset,1,BoomGusset,flight,72,10,纹沿 U,536.0,79.0,60
+B2,HookShim,1,HookShim,flight,38,18,纹沿 U,593.5,21.0,61
+B2,LapL,1,LapL,flight,32,20,按原曲面修至成件,631.5,41.5,62
+B2,LapR,1,LapR,flight,32,20,按原曲面修至成件,631.5,64.0,63
+B2,10N_Doubler,1,10N_Doubler,reserve,55,10,,610.5,86.5,64
+B2,Check_B2,1,Check_B2,reserve,40,10,切缝、密度或缩率参考,634.0,21.0,65
+B2,DriveFrameA,1,DriveFrameA,flight,18,20,纹沿 U,666.0,33.5,66
+B2,DriveFrameF,1,DriveFrameF,flight,18,20,纹沿 U,666.0,56.0,67
+B2,Frame2,1,Frame2,flight,18,20,纹沿 U,676.5,2.0,68
+B2,Frame3,1,Frame3,flight,18,20,纹沿 U,686.5,24.5,69
+B2,Frame4,1,Frame4,flight,18,20,纹沿 U,686.5,47.0,70
+B2,Frame5,1,Frame5,flight,18,20,纹沿 U,686.5,69.5,71
+B2,Frame6,1,Frame6,flight,18,20,纹沿 U,697.0,2.0,72
+B2,Bay_Frame,1,Bay_Frame/1,reserve,18,20,,707.0,24.5,73
+B2,Bay_Frame,2,Bay_Frame/2,reserve,18,20,,707.0,47.0,74
+B2,Frame1,1,Frame1,flight,18,19,纹沿 U,707.0,69.5,75
+B2,Frame0,1,Frame0,flight,18,15,纹沿 U,717.5,2.0,76
+B2,TailWeb,1,TailWeb,flight,14,14,纹沿 U,668.0,78.5,77
+B2,KeyWeb,1,KeyWeb,flight,9,8,纹沿 U,551.0,43.5,78
+B2,End,1,End,flight,18,4,纹沿 U,536.0,91.5,79
+B4,WL_TE,1,WL_TE,flight,428,25,含后掠、扭转的整条仿形量,2.0,2.0,80
+B4,WR_TE,1,WR_TE,flight,428,25,含后掠、扭转的整条仿形量,2.0,29.5,81
+B4,WL_LE,1,WL_LE/1,flight,426,12,两层同向，先试胶重及成形；不允许增加外廓,2.0,57.0,82
+B4,WL_LE,2,WL_LE/2,flight,426,12,两层同向，先试胶重及成形；不允许增加外廓,2.0,71.5,83
+B4,WR_LE,1,WR_LE/1,flight,426,12,两层同向，先试胶重及成形；不允许增加外廓,2.0,86.0,84
+B4,WR_LE,2,WR_LE/2,flight,426,12,两层同向，先试胶重及成形；不允许增加外廓,430.5,57.0,85
+B4,WL_Spar,1,WL_Spar,flight,426,10,展向长纹，测板厚,430.5,71.5,86
+B4,WR_Spar,1,WR_Spar,flight,426,10,展向长纹，测板厚,430.5,84.0,87
+B4,PadL,1,PadL,flight,18,94,U 沿展向，仿形至竖厚 1 mm，严禁按 2 mm 成件,859.0,2.0,88
+B4,PadR,1,PadR,flight,18,94,U 沿展向，仿形至竖厚 1 mm，严禁按 2 mm 成件,879.5,2.0,89
+B4,10N_Pad,1,10N_Pad,reserve,18,94,展向纹,900.0,2.0,90
+B4,10N_Spar,1,10N_Spar,reserve,55,10,,432.5,2.0,91
+B4,Check_B4,1,Check_B4,reserve,40,10,切缝、密度或缩率参考,432.5,14.5,92
+B4,Saddle,1,Saddle,flight,48,6,,432.5,27.0,93
+B4,ShoeL,1,ShoeL/1,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,432.5,35.5,94
+B4,ShoeL,2,ShoeL/2,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,456.0,35.5,95
+B4,ShoeL,3,ShoeL/3,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,479.5,35.5,96
+B4,ShoeL,4,ShoeL/4,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,483.0,14.5,97
+B4,ShoeR,1,ShoeR/1,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,503.0,28.0,98
+B4,ShoeR,2,ShoeR/2,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,503.0,41.5,99
+B4,ShoeR,3,ShoeR/3,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,506.5,2.0,100
+B4,ShoeR,4,ShoeR/4,flight,21,11,四层沿 Y 叠至 16，胶厚需修抵,526.5,15.5,101
+B4,10N_Shoe,1,10N_Shoe/1,reserve,21,11,,526.5,29.0,102
+B4,10N_Shoe,2,10N_Shoe/2,reserve,21,11,,526.5,42.5,103
+B4,10N_Shoe,3,10N_Shoe/3,reserve,21,11,,530.0,2.0,104
+B4,10N_Shoe,4,10N_Shoe/4,reserve,21,11,,550.0,15.5,105
+P2,Check_P2,1,Check_P2,reserve,100,60,切缝、密度或缩率参考,2.0,2.0,106
+P2,JoinerF,1,JoinerF,flight,76,12,表层长纹沿展向,2.0,64.5,107
+P2,JoinerA,1,JoinerA,flight,76,12,表层长纹沿展向,80.5,64.5,108
+P2,HookBase,1,HookBase,flight,40,20,表层长纹沿机身,104.5,2.0,109
+P2,5N_Base,1,5N_Base,reserve,40,20,,147.0,2.0,110
+P2,ShoeCapL,1,ShoeCapL,flight,22,19,试磨至竖厚 0.80，验证层间和承压,104.5,24.5,111
+P2,ShoeCapR,1,ShoeCapR,flight,22,19,试磨至竖厚 0.80，验证层间和承压,129.0,24.5,112
+P2,10N_Cap,1,10N_Cap,reserve,22,19,,153.5,24.5,113
+MPP3,Check_MPP3,1,Check_MPP3,reserve,100,60,切缝、密度或缩率参考,2.0,2.0,114
+MPP3,Fin,1,Fin,flight,100,58,,104.5,2.0,115
+MPP3,Stab,1,Stab,flight,286,56,,207.0,2.0,116
+MPP3,FinCollar,1,FinCollar,flight,46,10,,495.5,2.0,117
+EC,FilmL_out,1,FilmL_out,flight,284,345,一片上下包覆，U 沿展向，缩率待测,2.0,2.0,118
+EC,FilmR_out,1,FilmR_out,flight,284,345,一片上下包覆，U 沿展向，缩率待测,288.5,2.0,119
+EC,FilmL_in,1,FilmL_in,flight,188,345,一片上下包覆，U 沿展向，缩率待测,575.0,2.0,120
+EC,FilmR_in,1,FilmR_in,flight,188,345,一片上下包覆，U 沿展向，缩率待测,765.5,2.0,121
+EC,10N_Film,1,10N_Film,reserve,345,80,,2.0,349.5,122
+EC,Check_EC,1,Check_EC,reserve,100,60,切缝、密度或缩率参考,349.5,349.5,123

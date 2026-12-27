@@ -1,0 +1,51 @@
+void wing(string n,string f,double span,double chord,double tip,double x,double inc,bool fin){
+string w=AddGeom("WING");SetGeomName(w,n);SetSetFlag(w,3,true);
+SetDriverGroup(w,1,SPAN_WSECT_DRIVER,ROOTC_WSECT_DRIVER,TIPC_WSECT_DRIVER);
+SetParmVal(w,"Span","XSec_1",span);
+SetParmVal(w,"Root_Chord","XSec_1",chord);
+SetParmVal(w,"Tip_Chord","XSec_1",tip);
+SetParmVal(w,"Sweep","XSec_1",0);
+SetParmVal(w,"Sweep_Location","XSec_1",0);
+SetParmVal(w,"Tess_W","Shape",25);
+SetParmVal(w,"SectTess_U","XSec_1",n=="Main"?29:17);
+SetParmVal(w,"X_Rel_Location","XForm",x);
+SetParmVal(w,"Y_Rel_Rotation","XForm",inc);
+if(n=="Htail"){SetParmVal(w,"Z_Rel_Location","XForm",0.00001047);}if(fin){SetParmVal(w,"Z_Rel_Location","XForm",0.0025);SetParmVal(w,"Sym_Planar_Flag","Sym",0);SetParmVal(w,"X_Rel_Rotation","XForm",90);}
+Update();
+string surf=GetXSecSurf(w,0);
+for(int j=0;j<2;j++){ChangeXSecShape(surf,j,XS_FILE_AIRFOIL);ReadFileAirfoil(GetXSec(surf,j),f);}
+Update();
+Print(n+" chord "+GetParmVal(w,"Root_Chord","XSec_1")+" thickness "+GetParmVal(w,"ThickChord","XSecCurve_0"));
+}
+void main(){
+wing("Main","main.dat",0.340,0.100,0.100,0,0,false);
+wing("Htail","tail.dat",0.10,0.040,0.040,0.315,-6,false);
+wing("Fin","tail.dat",0.0975,0.054875,0.05,0.315,0,true);
+WriteVSPFile("model.vsp3",SET_ALL);
+string g="VSPAEROComputeGeometry";SetAnalysisInputDefaults(g);
+array<int> thin(1,3),thick(1,-1);
+SetIntAnalysisInput(g,"ThinGeomSet",thin);SetIntAnalysisInput(g,"GeomSet",thick);
+ExecAnalysis(g);
+string r="VSPAEROSweep";SetAnalysisInputDefaults(r);
+SetIntAnalysisInput(r,"ThinGeomSet",thin);SetIntAnalysisInput(r,"GeomSet",thick);
+array<double> aSref(1,0.068); SetDoubleAnalysisInput(r,"Sref",aSref);
+array<double> abref(1,0.68); SetDoubleAnalysisInput(r,"bref",abref);
+array<double> acref(1,0.10); SetDoubleAnalysisInput(r,"cref",acref);
+array<double> aXcg(1,0); SetDoubleAnalysisInput(r,"Xcg",aXcg);
+array<double> aZcg(1,0); SetDoubleAnalysisInput(r,"Zcg",aZcg);
+array<double> aVinf(1,3.0); SetDoubleAnalysisInput(r,"Vinf",aVinf);
+array<double> aRho(1,1.20); SetDoubleAnalysisInput(r,"Rho",aRho);
+array<double> aReCref(1,19890); SetDoubleAnalysisInput(r,"ReCref",aReCref);
+array<double> aAlphaStart(1,-4); SetDoubleAnalysisInput(r,"AlphaStart",aAlphaStart);
+array<double> aAlphaEnd(1,12); SetDoubleAnalysisInput(r,"AlphaEnd",aAlphaEnd);
+array<int> aAlphaNpts(1,17); SetIntAnalysisInput(r,"AlphaNpts",aAlphaNpts);
+array<int> aNCPU(1,2); SetIntAnalysisInput(r,"NCPU",aNCPU);
+array<int> aWakeNumIter(1,15); SetIntAnalysisInput(r,"WakeNumIter",aWakeNumIter);
+while(GetNumTotalErrors()>0){Print(PopLastError().GetErrorString());}
+string id=ExecAnalysis(r);
+while(GetNumTotalErrors()>0){Print(PopLastError().GetErrorString());}
+}
+
+
+
+

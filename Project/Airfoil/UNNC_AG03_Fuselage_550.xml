@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE explane>
+<explane version="1.0">
+  <Units>
+    <length_unit_to_meter>1</length_unit_to_meter>
+    <mass_unit_to_kg>1</mass_unit_to_kg>
+  </Units>
+  <body>
+    <Name>UNNC_AG03_PodBoom_550</Name>
+    <Description>Body geometry only. Datum: main wing root leading edge. Trim mass and launcher fitting to verify on hardware.</Description>
+    <Position>0, 0, 0</Position>
+    <Type>FLATPANELS</Type>
+    <Color>
+      <red>112</red>
+      <green>155</green>
+      <blue>167</blue>
+      <alpha>255</alpha>
+    </Color>
+    <Panel_Stripes>
+      <stripe_0>1</stripe_0>
+      <stripe_1>1</stripe_1>
+      <stripe_2>1</stripe_2>
+      <stripe_3>1</stripe_3>
+      <stripe_4>1</stripe_4>
+      <stripe_5>1</stripe_5>
+      <stripe_6>1</stripe_6>
+      <stripe_7>1</stripe_7>
+    </Panel_Stripes>
+    <Inertia>
+      <Volume_Mass>0.000</Volume_Mass>
+    </Inertia>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>-0.145000, 0, 0</Position>
+      <point>-0.145000, 0.000000, -0.013000</point>
+      <point>-0.145000, 0.000000, -0.013000</point>
+      <point>-0.145000, 0.000000, -0.013000</point>
+      <point>-0.145000, 0.000000, -0.013000</point>
+      <point>-0.145000, 0.000000, -0.013000</point>
+      <point>-0.145000, 0.000000, -0.013000</point>
+      <point>-0.145000, 0.000000, -0.013000</point>
+      <point>-0.145000, 0.000000, -0.013000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>-0.141000, 0, 0</Position>
+      <point>-0.141000, 0.000000, -0.008000</point>
+      <point>-0.141000, 0.002480, -0.008000</point>
+      <point>-0.141000, 0.003640, -0.009200</point>
+      <point>-0.141000, 0.004000, -0.011800</point>
+      <point>-0.141000, 0.004000, -0.014400</point>
+      <point>-0.141000, 0.003440, -0.016800</point>
+      <point>-0.141000, 0.002320, -0.018000</point>
+      <point>-0.141000, 0.000000, -0.018000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>-0.130000, 0, 0</Position>
+      <point>-0.130000, 0.000000, -0.005000</point>
+      <point>-0.130000, 0.004960, -0.005000</point>
+      <point>-0.130000, 0.007280, -0.007160</point>
+      <point>-0.130000, 0.008000, -0.011840</point>
+      <point>-0.130000, 0.008000, -0.016520</point>
+      <point>-0.130000, 0.006880, -0.020840</point>
+      <point>-0.130000, 0.004640, -0.023000</point>
+      <point>-0.130000, 0.000000, -0.023000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>-0.100000, 0, 0</Position>
+      <point>-0.100000, 0.000000, -0.003000</point>
+      <point>-0.100000, 0.006820, -0.003000</point>
+      <point>-0.100000, 0.010010, -0.005880</point>
+      <point>-0.100000, 0.011000, -0.012120</point>
+      <point>-0.100000, 0.011000, -0.018360</point>
+      <point>-0.100000, 0.009460, -0.024120</point>
+      <point>-0.100000, 0.006380, -0.027000</point>
+      <point>-0.100000, 0.000000, -0.027000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>-0.055000, 0, 0</Position>
+      <point>-0.055000, 0.000000, -0.002000</point>
+      <point>-0.055000, 0.008060, -0.002000</point>
+      <point>-0.055000, 0.011830, -0.005240</point>
+      <point>-0.055000, 0.013000, -0.012260</point>
+      <point>-0.055000, 0.013000, -0.019280</point>
+      <point>-0.055000, 0.011180, -0.025760</point>
+      <point>-0.055000, 0.007540, -0.029000</point>
+      <point>-0.055000, 0.000000, -0.029000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>-0.010000, 0, 0</Position>
+      <point>-0.010000, 0.000000, -0.001000</point>
+      <point>-0.010000, 0.008060, -0.001000</point>
+      <point>-0.010000, 0.011830, -0.004360</point>
+      <point>-0.010000, 0.013000, -0.011640</point>
+      <point>-0.010000, 0.013000, -0.018920</point>
+      <point>-0.010000, 0.011180, -0.025640</point>
+      <point>-0.010000, 0.007540, -0.029000</point>
+      <point>-0.010000, 0.000000, -0.029000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.000000, 0, 0</Position>
+      <point>0.000000, 0.000000, -0.001000</point>
+      <point>0.000000, 0.008060, -0.001000</point>
+      <point>0.000000, 0.011830, -0.004360</point>
+      <point>0.000000, 0.013000, -0.011640</point>
+      <point>0.000000, 0.013000, -0.018920</point>
+      <point>0.000000, 0.011180, -0.025640</point>
+      <point>0.000000, 0.007540, -0.029000</point>
+      <point>0.000000, 0.000000, -0.029000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.030000, 0, 0</Position>
+      <point>0.030000, 0.000000, -0.002000</point>
+      <point>0.030000, 0.008060, -0.002000</point>
+      <point>0.030000, 0.011830, -0.005240</point>
+      <point>0.030000, 0.013000, -0.012260</point>
+      <point>0.030000, 0.013000, -0.019280</point>
+      <point>0.030000, 0.011180, -0.025760</point>
+      <point>0.030000, 0.007540, -0.029000</point>
+      <point>0.030000, 0.000000, -0.029000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.075000, 0, 0</Position>
+      <point>0.075000, 0.000000, -0.003600</point>
+      <point>0.075000, 0.007440, -0.003600</point>
+      <point>0.075000, 0.010920, -0.006408</point>
+      <point>0.075000, 0.012000, -0.012492</point>
+      <point>0.075000, 0.012000, -0.018576</point>
+      <point>0.075000, 0.010320, -0.024192</point>
+      <point>0.075000, 0.006960, -0.027000</point>
+      <point>0.075000, 0.000000, -0.027000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.110000, 0, 0</Position>
+      <point>0.110000, 0.000000, -0.004800</point>
+      <point>0.110000, 0.006510, -0.004800</point>
+      <point>0.110000, 0.009555, -0.006984</point>
+      <point>0.110000, 0.010500, -0.011716</point>
+      <point>0.110000, 0.010500, -0.016448</point>
+      <point>0.110000, 0.009030, -0.020816</point>
+      <point>0.110000, 0.006090, -0.023000</point>
+      <point>0.110000, 0.000000, -0.023000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.155000, 0, 0</Position>
+      <point>0.155000, 0.000000, -0.005000</point>
+      <point>0.155000, 0.004650, -0.005000</point>
+      <point>0.155000, 0.006825, -0.006560</point>
+      <point>0.155000, 0.007500, -0.009940</point>
+      <point>0.155000, 0.007500, -0.013320</point>
+      <point>0.155000, 0.006450, -0.016440</point>
+      <point>0.155000, 0.004350, -0.018000</point>
+      <point>0.155000, 0.000000, -0.018000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.210000, 0, 0</Position>
+      <point>0.210000, 0.000000, -0.004000</point>
+      <point>0.210000, 0.003100, -0.004000</point>
+      <point>0.210000, 0.004550, -0.005200</point>
+      <point>0.210000, 0.005000, -0.007800</point>
+      <point>0.210000, 0.005000, -0.010400</point>
+      <point>0.210000, 0.004300, -0.012800</point>
+      <point>0.210000, 0.002900, -0.014000</point>
+      <point>0.210000, 0.000000, -0.014000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.275000, 0, 0</Position>
+      <point>0.275000, 0.000000, -0.002700</point>
+      <point>0.275000, 0.002480, -0.002700</point>
+      <point>0.275000, 0.003640, -0.003696</point>
+      <point>0.275000, 0.004000, -0.005854</point>
+      <point>0.275000, 0.004000, -0.008012</point>
+      <point>0.275000, 0.003440, -0.010004</point>
+      <point>0.275000, 0.002320, -0.011000</point>
+      <point>0.275000, 0.000000, -0.011000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.330000, 0, 0</Position>
+      <point>0.330000, 0.000000, -0.001800</point>
+      <point>0.330000, 0.002170, -0.001800</point>
+      <point>0.330000, 0.003185, -0.002664</point>
+      <point>0.330000, 0.003500, -0.004536</point>
+      <point>0.330000, 0.003500, -0.006408</point>
+      <point>0.330000, 0.003010, -0.008136</point>
+      <point>0.330000, 0.002030, -0.009000</point>
+      <point>0.330000, 0.000000, -0.009000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.340000, 0, 0</Position>
+      <point>0.340000, 0.000000, -0.001650</point>
+      <point>0.340000, 0.002170, -0.001650</point>
+      <point>0.340000, 0.003185, -0.002532</point>
+      <point>0.340000, 0.003500, -0.004443</point>
+      <point>0.340000, 0.003500, -0.006354</point>
+      <point>0.340000, 0.003010, -0.008118</point>
+      <point>0.340000, 0.002030, -0.009000</point>
+      <point>0.340000, 0.000000, -0.009000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.375000, 0, 0</Position>
+      <point>0.375000, 0.000000, -0.001400</point>
+      <point>0.375000, 0.002170, -0.001400</point>
+      <point>0.375000, 0.003185, -0.002192</point>
+      <point>0.375000, 0.003500, -0.003908</point>
+      <point>0.375000, 0.003500, -0.005624</point>
+      <point>0.375000, 0.003010, -0.007208</point>
+      <point>0.375000, 0.002030, -0.008000</point>
+      <point>0.375000, 0.000000, -0.008000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.395000, 0, 0</Position>
+      <point>0.395000, 0.000000, -0.000800</point>
+      <point>0.395000, 0.001860, -0.000800</point>
+      <point>0.395000, 0.002730, -0.001544</point>
+      <point>0.395000, 0.003000, -0.003156</point>
+      <point>0.395000, 0.003000, -0.004768</point>
+      <point>0.395000, 0.002580, -0.006256</point>
+      <point>0.395000, 0.001740, -0.007000</point>
+      <point>0.395000, 0.000000, -0.007000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.402000, 0, 0</Position>
+      <point>0.402000, 0.000000, -0.001000</point>
+      <point>0.402000, 0.001240, -0.001000</point>
+      <point>0.402000, 0.001820, -0.001480</point>
+      <point>0.402000, 0.002000, -0.002520</point>
+      <point>0.402000, 0.002000, -0.003560</point>
+      <point>0.402000, 0.001720, -0.004520</point>
+      <point>0.402000, 0.001160, -0.005000</point>
+      <point>0.402000, 0.000000, -0.005000</point>
+    </frame>
+    <frame>
+      <x_panels>1</x_panels>
+      <Position>0.405000, 0, 0</Position>
+      <point>0.405000, 0.000000, -0.003000</point>
+      <point>0.405000, 0.000000, -0.003000</point>
+      <point>0.405000, 0.000000, -0.003000</point>
+      <point>0.405000, 0.000000, -0.003000</point>
+      <point>0.405000, 0.000000, -0.003000</point>
+      <point>0.405000, 0.000000, -0.003000</point>
+      <point>0.405000, 0.000000, -0.003000</point>
+      <point>0.405000, 0.000000, -0.003000</point>
+    </frame>
+  </body>
+</explane>

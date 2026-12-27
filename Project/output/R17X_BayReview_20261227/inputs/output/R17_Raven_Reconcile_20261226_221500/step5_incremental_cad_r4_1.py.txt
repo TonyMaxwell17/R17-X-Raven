@@ -1,0 +1,311 @@
+"""
+Step 5: Minimal Incremental SolidWorks 2026 CAD Assembly for Raven R4.1_final
+Strictly incremental (76 of 79 native .SLDPRT copied UNMODIFIED from R4; ONLY 5 parts updated/added):
+  - ShoeR / ShoeL (Balsa, shifted +2.0 mm aft to X=[116..134] mm, trimmed 0.8 mm at sole for Birch wear cap)
+  - ShoeCapR / ShoeCapL (Birch, 0.8 mm bonded wear cap at sole X=[116..134] mm, outer geometry exact)
+  - BlockSPACE (Reference, moved forward 28 mm to X=[-259..-237] centered at X=-248 mm on BalanceBed)
+Includes:
+  - Exact OCC pairwise 0-interference pre-check
+  - SolidWorks 2026 native re-assembly & 0-error/0-interference check via R17_SW_Builder.exe
+  - CORRECTED OCC-surface-integrated Film CG flight mass/CG/inertia audit (fixing the Rib-mean bug!)
+  - Native 17^3 oblique packing box check (4 mm droop) + 349-file R16F5_FINAL SHA-256 protection check!
+"""
+import csv, hashlib, json, math, shutil, subprocess, sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+W = Path(r'C:\Users\18008\Desktop\Aerospace\Project\output\R17_Raven_Reconcile_20261226_221500')
+O = W.parent
+G_DIR = O / 'R17_Raven_R4_Freeze_20261226_204000'
+R4_CAD = G_DIR / '02_CAD_R17_R4'
+RUN0 = O / 'R17_Gemini_Optimize_20261226_150200'
+V4_CAD = RUN0 / '01_CAD_R17'
+F5_DIR = O / 'R16F5_FINAL'
+GEM_DIR = O / 'R17_RANS_20261226_113500'
+SW_EXE = RUN0 / 'R17_SW_Builder.exe'
+
+sys.path.insert(0, str(GEM_DIR / 'tools' / 'gmsh_sdk' / 'gmsh-4.13.1-Windows64-sdk' / 'lib'))
+sys.path.insert(0, str(RUN0))
+import gmsh
+from step12a_generate_r17_cad_steps import load_af_clean, af_wire_wing, extrude_poly_y, RAD, RHO
+from step3_unified_physics_and_design_screen import fixed_translation_box_audit
+
+SPEC = json.loads((RUN0 / 'R17_V4_spec.json').read_text(encoding='utf-8'))
+FINAL = json.loads((W / 'final_recommended_spec.json').read_text(encoding='utf-8'))
+
+SHIFT_MM = 6.0
+PAD_MM = 2.0
+IT_FINAL = 2.0
+CG_FINAL = 46.25
+X_BAL = -248.0
+SOLE_DEG = float(FINAL['metrics_2820']['an_deg'])
+CAP_T = 0.8  # 0.8 mm Birch wear cap thickness normal to Z (exact sole plane shift)
+
+CAD_DIR = W / '03_CAD_R17_R4_1'
+STEP_DIR = CAD_DIR / 'parts_step'
+SW_DIR = CAD_DIR / 'SW'
+if CAD_DIR.exists():
+    shutil.rmtree(CAD_DIR)
+STEP_DIR.mkdir(parents=True)
+SW_DIR.mkdir(parents=True)
+TMP_BREP = CAD_DIR / '_tmp_brep'
+TMP_BREP.mkdir(parents=True)
+
+def save_brep(name):
+    p = str(TMP_BREP / f'{name}.brep')
+    gmsh.model.occ.synchronize()
+    gmsh.write(p)
+    return p
+
+def load_brep(name):
+    return [e for e in gmsh.model.occ.importShapes(str(TMP_BREP / f'{name}.brep')) if e[0] == 3]
+
+def pick_lowest_z(ents):
+    vols = [e for e in ents if e[0] == 3]
+    assert len(vols) >= 1, 'No solid produced!'
+    gmsh.model.occ.synchronize()
+    vols.sort(key=lambda e: gmsh.model.occ.getBoundingBox(3, e[1])[2])
+    if len(vols) > 1:
+        gmsh.model.occ.remove(vols[1:], recursive=True)
+    return vols[0]
+
+def write_clean_solid(name, mat, manifest):
+    gmsh.model.occ.remove([e for e in gmsh.model.occ.getEntities() if e[0] != 3], recursive=False)
+    gmsh.model.occ.synchronize()
+    vols = gmsh.model.getEntities(3)
+    assert len(vols) == 1, f'{name}: expected 1 solid, got {len(vols)}'
+    tag = vols[0][1]
+    vol = gmsh.model.occ.getMass(3, tag)
+    assert vol > 0.1, f'{name}: tiny vol {vol}'
+    cx, cy, cz = gmsh.model.occ.getCenterOfMass(3, tag)
+    bb = gmsh.model.occ.getBoundingBox(3, tag)
+    step_path = STEP_DIR / f'{name}.step'
+    gmsh.write(str(step_path))
+    assert 'NEXT_ASSEMBLY_USAGE_OCCURRENCE' not in step_path.read_text(errors='ignore'), f'{name} has NEXT_ASSEMBLY!'
+    mass_g = vol * RHO[mat] * 1e-6 if mat in RHO else 0.0
+    manifest.append(dict(
+        id=name, mat=mat, stock=mat, g=mass_g, vol_mm3=vol, area_mm2=0.0,
+        cx=cx, cy=cy, cz=cz, xmin=bb[0], ymin=bb[1], zmin=bb[2], xmax=bb[3], ymax=bb[4], zmax=bb[5],
+        step=f'parts_step/{name}.step', copied_f5=0
+    ))
+    print(f'  [R4.1-STEP] {name:12s} | {mat:9s} | vol={vol:9.2f} mm3 | m={mass_g:6.3f} g | X=[{bb[0]:6.2f},{bb[3]:6.2f}] Z=[{bb[2]:6.2f},{bb[5]:6.2f}]', flush=True)
+
+def main():
+    print(f"=== STEP 5: INCREMENTAL SOLIDWORKS 2026 CAD FOR RAVEN R4.1 (CG={CG_FINAL}, shift={SHIFT_MM}, xb={X_BAL}, sole={SOLE_DEG:.3f} deg) ===", flush=True)
+    MOD_IDS = {'ShoeR', 'ShoeL', 'BlockSPACE'}
+
+    # 1. Copy 76 UNMODIFIED native .SLDPRT directly from verified R4 (02_CAD_R17_R4/SW/)!
+    r4_man = pd.read_csv(R4_CAD / 'manifest.csv')
+    manifest = []
+    n_copied = 0
+    for _, r in r4_man.iterrows():
+        pid = str(r['id'])
+        if pid in MOD_IDS:
+            continue
+        src = R4_CAD / 'SW' / f'R17_{pid}.SLDPRT'
+        dst = SW_DIR / f'R17_{pid}.SLDPRT'
+        assert src.exists(), f'Missing R4 part: {src}'
+        shutil.copyfile(src, dst)
+        row = dict(r)
+        row['copied_f5'] = 1  # Reuse native .SLDPRT directly in R17_SW_Builder.exe!
+        manifest.append(row)
+        n_copied += 1
+    print(f'  Copied {n_copied} UNMODIFIED native .SLDPRT parts directly from R4', flush=True)
+
+    # 2. Generate ONLY the 5 incremental parts (ShoeR, ShoeL, ShoeCapR, ShoeCapL, BlockSPACE)!
+    half = 0.5 * SPEC['b']; yk = SPEC['yk']; cr = SPEC['cr']; ct = SPEC['ct']
+    dih = SPEC['dih'] * RAD; iw = SPEC['iw']; wash = SPEC['wash']
+    xw = SPEC['x_wing']; x_sp = xw + 0.30 * cr
+    wx, wyu, wyl = load_af_clean(SPEC['wing_af'], n_pts=45, te_t=0.0030)
+
+    gmsh.initialize()
+    gmsh.option.setNumber('General.Terminal', 0)
+
+    for side, sg in [('R', +1.0), ('L', -1.0)]:
+        gmsh.model.add(f'wb_{side}')
+        w0 = af_wire_wing(wx, wyu, wyl, cr, x_sp, 0.0, 0.0, 0.0)
+        w1 = af_wire_wing(wx, wyu, wyl, cr, x_sp, sg * yk * math.cos(dih), yk * math.sin(dih), 0.0)
+        w2 = af_wire_wing(wx, wyu, wyl, ct, x_sp, sg * half * math.cos(dih), half * math.sin(dih), wash)
+        v1 = gmsh.model.occ.addThruSections([w0, w1], makeSolid=True, makeRuled=True)
+        v2 = gmsh.model.occ.addThruSections([w1, w2], makeSolid=True, makeRuled=True)
+        fused, _ = gmsh.model.occ.fuse(v1, v2, removeObject=True, removeTool=True)
+        gmsh.model.occ.rotate(fused, xw, 0.0, 0.0, 0.0, 1.0, 0.0, iw * RAD)
+        save_brep(f'WingBlank_{side}')
+        gmsh.model.remove()
+
+    # Build ShoeR/L (Balsa upper) + ShoeCapR/L (Birch 0.8 mm wear cap) with EXACT conformal mating & 0 overlap!
+    ts = math.tan(SOLE_DEG * RAD)
+    x0 = 110.0 + SHIFT_MM; x1 = 128.0 + SHIFT_MM  # 116.0 .. 134.0 mm
+    z_aft = -5.95; z_fwd = z_aft + 18.0 * ts
+    # Split plane at +CAP_T above sole (parallel to sole)
+    z_split_aft = z_aft + CAP_T; z_split_fwd = z_fwd + CAP_T
+
+    for side, sg in [('R', +1.0), ('L', -1.0)]:
+        y0 = 152.0 if sg > 0 else -168.0
+        # Upper Balsa Shoe body (from z_split up to Pad/WingBlank lower surface)
+        sname = f'Shoe{side}'
+        gmsh.model.add(sname)
+        sh_blk = [(3, extrude_poly_y([(x0, z_split_fwd), (x1, z_split_aft), (x1, 12.0), (x0, 12.0)], y0, 16.0))]
+        pad_e = [e for e in gmsh.model.occ.importShapes(str(V4_CAD / 'parts_step' / f'Pad{side}.step')) if e[0] == 3]
+        tools = pad_e + load_brep(f'WingBlank_{side}')
+        sh_cut, _ = gmsh.model.occ.cut(sh_blk, tools, removeObject=True, removeTool=True)
+        pick_lowest_z(sh_cut)
+        write_clean_solid(sname, 'Balsa', manifest)
+        gmsh.model.remove()
+
+        # Lower 0.8 mm Birch Wear Cap (from sole up to z_split)
+        cname = f'ShoeCap{side}'
+        gmsh.model.add(cname)
+        cap_blk = [(3, extrude_poly_y([(x0, z_fwd), (x1, z_aft), (x1, z_split_aft), (x0, z_split_fwd)], y0, 16.0))]
+        gmsh.model.occ.synchronize()
+        write_clean_solid(cname, 'Birch', manifest)
+        gmsh.model.remove()
+
+    # Relocated BlockSPACE (Reference, 22 x 12 x 12 mm centered at X=-248, inside BalanceBed X=[-259..-194], Z=[-24..-12])
+    gmsh.model.add('BlockSPACE')
+    gmsh.model.occ.addBox(X_BAL - 11.0, -6.0, -24.0, 22.0, 12.0, 12.0)
+    write_clean_solid('BlockSPACE', 'Reference', manifest)
+    gmsh.model.remove()
+
+    # 3. Exact OCC interference check among modified parts & neighbors (Pad, WingBlank)
+    n_interf = 0
+    for side in ('R', 'L'):
+        for a_p, b_p in [
+            (STEP_DIR / f'Shoe{side}.step', STEP_DIR / f'ShoeCap{side}.step'),
+            (STEP_DIR / f'Shoe{side}.step', V4_CAD / 'parts_step' / f'Pad{side}.step'),
+            (STEP_DIR / f'ShoeCap{side}.step', V4_CAD / 'parts_step' / f'Pad{side}.step'),
+        ]:
+            gmsh.model.add('chk')
+            ea = [e for e in gmsh.model.occ.importShapes(str(a_p)) if e[0] == 3]
+            eb = [e for e in gmsh.model.occ.importShapes(str(b_p)) if e[0] == 3]
+            inter, _ = gmsh.model.occ.intersect(ea, eb, removeObject=True, removeTool=True)
+            gmsh.model.occ.synchronize()
+            v_int = sum(gmsh.model.occ.getMass(3, e[1]) for e in inter if e[0] == 3)
+            gmsh.model.remove()
+            if v_int > 1e-2:
+                n_interf += 1
+                print(f'  [OCC INTERFERENCE] {a_p.name} vs {b_p.name}: {v_int:.4f} mm3')
+    assert n_interf == 0, f'OCC interference detected: {n_interf}'
+    print('  OCC Pairwise Interference Check (Shoes/Caps/Pads): 0 interferences -> PASS', flush=True)
+
+    # Write R17.sldmat & manifest.csv
+    shutil.copyfile(R4_CAD / 'SW' / 'R17.sldmat', SW_DIR / 'R17.sldmat')
+    cols = ['id','mat','stock','g','vol_mm3','area_mm2','cx','cy','cz','xmin','ymin','zmin','xmax','ymax','zmax','step','copied_f5']
+    with open(CAD_DIR / 'manifest.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in manifest:
+            w.writerow({c: r[c] for c in cols})
+
+    # 4. Run SolidWorks 2026 Native Incremental Assembly Builder!
+    lbl = f"Raven_R4.1 | AG03_C085 840mm | NACA0005 it=+2.00 | Shoe+6mm BirchCap0.8 | Bal@-248"
+    print(f"\n--- Launching SolidWorks 2026 ({SW_EXE.name}) for Incremental Re-Assembly (76 reused + 5 updated) ---", flush=True)
+    res = subprocess.run([str(SW_EXE), str(CAD_DIR), lbl], text=True)
+    assert res.returncode == 0, f'SolidWorks builder failed rc={res.returncode}'
+
+    from PIL import Image
+    for n in ['Plan', 'Side', 'Perspective', 'Front']:
+        Image.open(CAD_DIR / f'{n}.bmp').save(CAD_DIR / f'{n}.png')
+
+    # 5. CORRECTED OCC-Film-CG Native Mass/CG/Inertia Audit + 17^3 Box + 349-file F5 SHA-256 Check!
+    sw_df = pd.read_csv(CAD_DIR / 'sw_parts_audit.csv')
+    def pa(d): return np.eye(3) * float(np.dot(d, d)) - np.outer(d, d)
+
+    parts = []
+    for r in sw_df.itertuples():
+        if r.id in ('HookREF', 'BlockSPACE'):
+            continue
+        fp = STEP_DIR / f'{r.id}.step'
+        if not fp.exists():
+            fp = R4_CAD / 'parts_step' / f'{r.id}.step'
+        if not fp.exists():
+            fp = V4_CAD / 'parts_step' / f'{r.id}.step'
+        p = np.array([r.cx_mm, r.cy_mm, r.cz_mm], dtype=float)
+        w = float(r.mass_g)
+        if fp.exists():
+            gmsh.clear(); occ = gmsh.model.occ
+            sh = occ.importShapes(str(fp.resolve()))
+            dim = 2 if r.id.startswith('Film') else 3
+            pieces = [(occ.getMass(*i), np.array(occ.getCenterOfMass(*i)),
+                       np.array(occ.getMatrixOfInertia(*i)).reshape(3, 3))
+                      for i in sh if i[0] == dim]
+            vol = sum(t[0] for t in pieces)
+            pos = sum(a * b for a, b, _ in pieces) / vol
+            J = sum(j + a * pa(b - pos) for a, b, j in pieces) / vol
+            if dim == 2:
+                p = pos  # EXACT OCC surface-integrated Film CG (NO Rib-mean bug!)
+        else:
+            v2 = np.square([r.xmax - r.xmin, r.ymax - r.ymin, r.zmax - r.zmin])
+            J = np.diag((v2.sum() - v2) / 12.0)
+        parts.append([r.id, w, p, J])
+    gmsh.finalize()
+    shutil.rmtree(TMP_BREP, ignore_errors=True)
+
+    fixed_non_cad = [
+        ('HookREF', 1.00, -182.0, -31.0 - PAD_MM),
+        ('HookBond', 0.17, -182.0, -28.0 - PAD_MM),
+        ('BlockBond', 0.06, X_BAL, -24.0),
+        ('NoseBond', 0.35, -166.0, -16.0),
+        ('CentreBond', 0.36, 66.0, -12.0),
+        ('WingBond', 0.65, 68.0, 8.0),
+        ('TailBond', 0.55, 275.0, 2.0),
+        ('Group04', 0.04, 75.0, -15.0),
+    ]
+    for n, w, x, z in fixed_non_cad:
+        parts.append([n, w, np.array([x, 0.0, z]), np.zeros((3, 3))])
+
+    bal = sum(w * (p[0] - CG_FINAL) for n, w, p, j in parts) / (CG_FINAL - X_BAL)
+    parts.append(['ballast', bal, np.array([X_BAL, 0.0, -18.0]), np.diag([24.0, 120.0, 120.0])])
+    M_flt = sum(w for n, w, p, j in parts)
+    cg_vec = sum(w * p for n, w, p, j in parts) / M_flt
+    I_mat = sum(w * (j + pa(p - cg_vec)) for n, w, p, j in parts) * 1e-9
+
+    pts_cad = pd.read_csv(CAD_DIR / 'sw_pts_raw.csv')[['x', 'y', 'z']].to_numpy(float)
+    span_cad = float(sw_df['ymax'].max() - sw_df['ymin'].min())
+    bx = fixed_translation_box_audit(pts_cad, span_cad, 4.00, quick=False)
+
+    # 349-file SHA-256 protection check on R16F5_FINAL
+    b_before = pd.read_csv(G_DIR / 'baseline_before.csv')
+    def norm_rel(s):
+        s = str(s).replace('\\', '/'); i = s.lower().find('r16f5_final/')
+        return s[i + len('r16f5_final/'):] if i >= 0 else s
+    bmap = {norm_rel(r['Path']): str(r['SHA256']).lower() for _, r in b_before.iterrows()}
+    amap = {fp.relative_to(F5_DIR).as_posix(): hashlib.sha256(fp.read_bytes()).hexdigest().lower()
+            for fp in sorted(F5_DIR.rglob('*')) if fp.is_file()}
+    changed = [k for k in set(bmap) | set(amap) if bmap.get(k) != amap.get(k)]
+    assert len(amap) == 349 and len(changed) == 0, f'R16F5_FINAL CHANGED: {changed}'
+
+    dry_df = sw_df[~sw_df['id'].str.startswith('Film') & ~sw_df['id'].isin(['HookREF', 'BlockSPACE'])]
+    film_df = sw_df[sw_df['id'].str.startswith('Film')]
+    out = dict(
+        n_parts=len(sw_df),
+        n_reused_sldprt=n_copied,
+        n_updated_added=5,
+        tot_solid_g=float(dry_df['mass_g'].sum()),
+        tot_film_g=float(film_df['mass_g'].sum()),
+        fixed_non_cad_g=sum(x[1] for x in fixed_non_cad),
+        m_bal_at_m248_g=float(bal),
+        m_flight_g=float(M_flt),
+        cg_mm=[float(x) for x in cg_vec],
+        inertia_kgm2=I_mat.tolist(),
+        check3_nonzero=int((sw_df['check3'] != 0).sum()),
+        envelope_mm=dict(xmin=float(sw_df['xmin'].min()), xmax=float(sw_df['xmax'].max()),
+                         ymin=float(sw_df['ymin'].min()), ymax=float(sw_df['ymax'].max()),
+                         zmin=float(sw_df['zmin'].min()), zmax=float(sw_df['zmax'].max())),
+        cad_box_17_3=bx,
+        r16f5_sha256_files=len(amap), r16f5_sha256_changed=len(changed), r16f5_sha256_pass=True
+    )
+    (CAD_DIR / 'cad_r4_1_verification.json').write_text(
+        json.dumps(out, indent=2, default=lambda o: o.tolist() if hasattr(o, 'tolist') else float(o)), encoding='utf-8')
+    pd.DataFrame([[n, w, p[0], p[1], p[2]] for n, w, p, j in parts],
+                 columns=['part', 'mass_g', 'x_mm', 'y_mm', 'z_mm']).to_csv(CAD_DIR / 'r4_1_corrected_bom.csv', index=False)
+    print(f"\n=== RAVEN R4.1 INCREMENTAL NATIVE SOLIDWORKS 2026 CAD VERIFIED ===")
+    print(f"  Parts: {len(sw_df)} ({n_copied} reused + 5 updated/added) | check3_nonzero={out['check3_nonzero']}")
+    print(f"  Dry={out['tot_solid_g']:.3f}g | Film={out['tot_film_g']:.3f}g | Bal(@-248)={bal:.3f}g | FLIGHT={M_flt:.3f}g")
+    print(f"  OCC-Corrected CG = [{cg_vec[0]:.3f}, {cg_vec[1]:+.4f}, {cg_vec[2]:.3f}] mm | Iyy={I_mat[1,1]:.9f} kg m^2")
+    print(f"  17^3 Box (4mm droop): nom={bx['nominal']:+.2f} | ±0.5deg={bx['fix_0.5']:+.2f} | ±1.0deg={bx['fix_1.0']:+.2f} mm")
+    print(f"  R16F5_FINAL SHA-256: {len(amap)}/349 | changed=0 | PASS=True", flush=True)
+
+if __name__ == '__main__':
+    main()

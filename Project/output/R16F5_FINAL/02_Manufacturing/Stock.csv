@@ -1,0 +1,7 @@
+stock,description,W_mm,H_mm,sheets,unit_RMB,cost_RMB,flight_parts,coupons,util_pct,min_gap_mm,min_edge_mm
+B1,1 mm balsa sheet,1000.0,100.0,1,7.5,7.5,18,0,49.74,2.5,2.0
+B2,2 mm balsa sheet,1000.0,100.0,1,9.0,9.0,34,3,28.87,2.5,2.0
+B4,4 mm balsa sheet,1000.0,100.0,1,13.0,13.0,14,1,10.97,2.5,2.0
+M5,5 mm MPP foam sheet,900.0,500.0,1,12.0,12.0,3,1,5.34,2.5,2.0
+P2,2 mm birch ply sheet,460.0,457.0,1,30.0,30.0,3,2,1.01,2.5,2.0
+EasyCoat,60 gsm covering film (2 panels 365x330),1000.0,600.0,1,13.5,13.5,2,0,40.15,0.0,0.0

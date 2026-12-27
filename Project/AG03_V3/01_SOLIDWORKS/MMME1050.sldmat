@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mstns:materials xmlns:mstns="http://www.solidworks.com/sldmaterials" version="2008.03"><classification name="MMME1050"><material name="Balsa" matid="1"><physicalproperties><DENS value="160"/><EX value="3260000000"/><EY value="160000000"/><SIGXT value="14500000"/><SIGYT value="2560000"/></physicalproperties></material><material name="Depron" matid="2"><physicalproperties><DENS value="50"/><EX value="50000000"/><SIGXT value="1040000"/></physicalproperties></material></classification></mstns:materials>

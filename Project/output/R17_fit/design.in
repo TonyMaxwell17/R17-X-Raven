@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R17 · 斜放装盒试算</title>
+<style>*{box-sizing:border-box}body{font:15px/1.65 "Microsoft YaHei",sans-serif;background:#eff4f5;color:#143047;margin:0}main{max-width:1180px;margin:auto;padding:26px}h1{font-size:28px;line-height:1.3;margin:6px 0 12px}small{letter-spacing:1.4px;color:#126d66;font-weight:bold}section,aside{background:white;border:1px solid #d6e1e7;border-radius:13px;padding:20px;min-width:0}article{display:grid;grid-template-columns:320px 1fr;gap:16px;margin:16px 0}button{border-radius:7px;border:1px solid #bed4d4;background:#f5faf9;color:#15564c;font-weight:bold;padding:7px 10px;cursor:pointer;margin:3px 2px}button:hover{background:#d4f1e8}input{width:100%;accent-color:#057968}label{display:block;margin:17px 0 2px}b{float:right;font-variant-numeric:tabular-nums}hr{border:none;border-top:1px solid #dae5eb;margin:18px 0}#k{font-size:20px;font-weight:bold}#vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}canvas{width:100%;display:block;background:#f8fbfc;border-radius:8px}p{margin:8px 0;color:#435c69;font-size:14px}strong{color:#057968}#l{font:600 14px/1.8 Consolas,monospace;white-space:pre-wrap}@media(max-width:820px){article{grid-template-columns:1fr}main{padding:12px}section,aside{padding:12px}}@media(max-width:530px){#vs{grid-template-columns:1fr}}</style>
+<main><small>UNNC AERO1004　 /　 GROUP 04　　 01 · GEOMETRY</small><h1>R17　整机斜放能多容纳多少翼展？</h1>
+<div>700 × 700 × 250 mm　·　F5 原机身和尾翼　·　AG03 等弦 155 mm　·　上反角 3°</div>
+<article><aside><div>快速对照</div><div id="presets"></div><hr><div id="inputs"></div><hr><div id="k"></div><p id="g"></p><div id="l"></div><p id="c"></p></aside>
+<section><div id="vs"><canvas width="780" height="790"></canvas><canvas width="780" height="790"></canvas><canvas width="780" height="384"></canvas><canvas width="780" height="384"></canvas></div>
+<p>深蓝为机身和尾翼，青绿为主翼，橙色为机腹挂钩参考体及托脚。红色表示当前摆放超出盒子。三个正投影视图均按等比例绘制。</p><p id="lim"></p></section></article>
+<section><strong>如何复现</strong><p>先绕机体纵轴 X 倾斜，再绕固定 Y 轴微调，最后绕竖直 Z 轴转向盒底对角线。X 向机尾，Y 向右翼，Z 向上。每次调整都将整机外包络居中。坐标原点为翼根前缘，显示的是装盒姿态，与发射角无关。</p><strong>计算范围</strong><p>源自 F5pts.npz 的 2,840 个 SolidWorks 离散点，保持内侧约 160 mm 展向站以内的结构与接口位置，将外翼沿原上反方向延伸。图片用部件投影凸包简化，读数取全体点极值；图中肋位只示意，不是开料图。未加入加强件、实际校钩、挠曲、胶瘤及盒内障碍。5 mm 是建议每面留量，并非课程规定。只验证盒内静态包络，敞口上方可沿竖直方向放入，若有内翻边须另核。</p></section></main>
+<script>
+const src=POINTS;
+const $=x=>document.getElementById(x), rad=Math.PI/180, box=[700,700,250],c=Math.cos,s=Math.sin;
+const params=[['展开翼展',680,900,1,' mm'],['绕 X 倾斜',-20,20,0.1,'°'],['绕 Y 微调',-20,20,0.1,'°'],['盒底转角',0,90,0.1,'°']];
+params.forEach(([name,lo,hi,step],i)=>$('inputs').innerHTML+='<label for="r'+i+'">'+name+'<b id="v'+i+'"></b></label><input type="range" id="r'+i+'" min="'+lo+'" max="'+hi+'" step="'+step+'" oninput="render()">')
+const presets=[['F5 正放',694,0,0,0],['F5 斜放',694,0,0,45],['820 平放',820,0,0,45],['840 平放',840,0,0,45],['840 倾斜',840,15,0,45],['870 探边',870,16.1,-1.1,44.7]];
+function set(n){presets[n].slice(1).forEach((x,i)=>$('r'+i).value=x);render()}
+presets.forEach((p,i)=>$('presets').innerHTML+='<button onclick="set('+i+')">'+p[0]+'</button>')
+function hull(a){
+ const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+ const half=t=>{let v=[];for(let p of t){while(v.length>1&&cross(v[v.length-2],v[v.length-1],p)<=0)v.pop();v.push(p)}v.pop();return v}
+ a.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);return half(a).concat(half(a.reverse()))
+}
+function render(){
+ let [b,x,y,z]=params.map((p,i)=>{let t=+$('r'+i).value;$('v'+i).textContent=t+p[4];return i?t*rad:t})
+ let lo=[1e4,1e4,1e4],hi=lo.map(v=>-v),a=[],e=[],parts=[];
+ for(let [id,vs] of Object.entries(src)){
+  let wing=/^(WR_|WL_|Film)/.test(id)
+  let pts=vs.map(([X,Y,Z])=>{
+   let t=wing?Math.min(1,Math.max(0,(Math.abs(Y)/c(3*rad)-160)/187))*(b-694)/2:0
+   X+=t*s(3*rad)*s(2*rad);Y+=t*c(3*rad)*Math.sign(Y);Z+=t*s(3*rad)*c(2*rad)
+   let v=Y*c(x)-Z*s(x), w=Y*s(x)+Z*c(x),u=X*c(y)+w*s(y),q=[u*c(z)-v*s(z),u*s(z)+v*c(z),w*c(y)-X*s(y)]
+   q.forEach((k,j)=>{if(k<lo[j]){lo[j]=k;a[j]=id}if(k>hi[j]){hi[j]=k;e[j]=id}})
+   return q})
+  parts.push({id,pts,wing})
+ }
+ let span=hi.map((v,i)=>v-lo[i]),gap=span.map((v,i)=>(box[i]-v)/2),move=lo.map((v,i)=>gap[i]-v),d=Math.min(...gap)
+ $('k').style.color=d<0?'#b43927':d<5?'#a45f04':'#057968'
+ $('k').textContent=d<0?'超出盒子':d<5?'可放入，余量较小':'各面余量 ≥ 5 mm'
+ let list=q=>q.map(v=>v.toFixed(2)).join(' × ')
+ $('g').textContent='整机外包络（mm）';$('l').textContent=list(span)
+ $('c').textContent='三向单面净距（mm）　'+list(gap)+'。翼根前缘在盒中的坐标（mm）　('+move.map(v=>v.toFixed(1)).join(', ')+')。'
+ $('lim').textContent='各轴的极值部件　'+lo.map((_,i)=>'XYZ'[i]+'　'+a[i]+' / '+e[i]).join('　 ·　 ')
+ parts.sort((p,q)=>+q.id.startsWith('Film')- +p.id.startsWith('Film'))
+ document.querySelectorAll('canvas').forEach((el,i)=>{
+ let ctx=el.getContext('2d'),H=el.height
+ ctx.clearRect(0,0,780,H);ctx.fillStyle='#16344a';ctx.font='bold 27px sans-serif';ctx.fillText(['俯视　XY','轴测　XYZ','正投影　XZ','正投影　YZ'][i],24,42)
+ function project([u,v,w]){let X=u-350,Y=v-350,Z=w-125
+ return i==1?[390+.51*(X-Y),415+.27*(X+Y)-.78*Z]:[390+.93*(i==3?Y:X),(H+40)/2-.93*(i==0?Y:Z)]}
+ let corners=Array.from({length:8},(_,j)=>project([j&1?700:0,j&2?700:0,j&4?250:0]))
+ ctx.lineWidth=2;ctx.strokeStyle=d<0?'#c43925':'#7b99a9'
+ for(let j=0;j<8;j++)for(let k of [1,2,4])if(!(j&k)){ctx.beginPath();ctx.moveTo(...corners[j]);ctx.lineTo(...corners[j+k]);ctx.stroke()}
+ for(let {id,wing,pts} of parts){
+ let poly=hull(pts.map(q=>project(q.map((v,j)=>v+move[j]))))
+ ctx.beginPath();for(let p of poly)ctx.lineTo(...p);ctx.closePath()
+ let film=id.startsWith('Film');ctx.fillStyle=film?'#8dded3ab':wing?'#16796a96':/Shoe|Hook/.test(id)?'#e88c29':'#204966da';ctx.strokeStyle=wing?'#0d7269':'#193a58';ctx.lineWidth=film?2:1;ctx.fill();ctx.stroke()}
+ })
+}
+set(4)
+</script></html>

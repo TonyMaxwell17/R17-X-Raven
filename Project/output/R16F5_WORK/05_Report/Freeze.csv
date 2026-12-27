@@ -1,0 +1,34 @@
+category,parameter,value,unit,basis,status
+Release,Engineering_Status,HOLD — Interface Provisional (NOT 100% Launch-Safe),-,Engineering Gate,HOLD_DO_NOT_LAUNCH
+Release,Machinable_Scope_NOW,Test coupons (B2/B4/P2/M5) + Page 4 non-energized 1:1 gauge ONLY,-,Manufacturing Gate,COUPONS_AND_GAUGE_ONLY
+Release,Full_Sheet_Cutting_Gate,HOLD — Pass Launcher/Hook Measurements & Test Coupons First,-,Manufacturing Gate,HOLD_FULL_FLIGHT_SHEETS
+Geometry,Wing_Span_Unfolded,694.0,mm,CAD_VERIFIED,FROZEN_FROM_F4
+Geometry,Wing_Span_Projected,693.048,mm,CAD_VERIFIED,PASS_LE_700
+Geometry,Aircraft_Length,680.75,mm,CAD_VERIFIED,PASS_LE_700
+Geometry,Aircraft_Height,149.0,mm,CAD_VERIFIED,PASS_LE_250
+Geometry,End_Part_Location,"X=-326..-324 (center -325, Z=-19..-17) Nose End-Cap",mm,SW2026_VERIFIED,CORRECTED_IN_F5
+Geometry,Shoe_Max_Protrusion_Below_Actual_Wing,9.809,mm,CAD_SURFACE_VERIFIED,AT_X128_Y168_BBOX_9.176
+Geometry,Shoe_Protrusion_At_Contact_126_160,9.146,mm,CAD_SURFACE_VERIFIED,8.146_BELOW_PAD
+CAD,Native_Parts_Total,67,parts,SW2026_VERIFIED,60_RETAINED_7_MODIFIED
+CAD,SW2026_Errors_Warnings_Interferences,0 / 0 / 0,count,SW2026_VERIFIED,PASS
+Mass,Dry_Mass_Incl_Est_1g_Hook_And_Glue,38.3061,g,SW2026_BOM_VERIFIED,EXCL_BALLAST_ONLY
+Mass,Dry_CG_X_Incl_Est_1g_Hook,59.58,mm,SW2026_BOM_VERIFIED,VS_F4_68.258
+Mass,Ballast_Nominal_BlockSPACE,3.204,g,SIM_COMPUTED,RECALIBRATE_AFTER_WEIGHING
+Mass,Loaded_Mass,41.5102,g,SW2026_BOM_VERIFIED,VS_F4_42.413_DELTA_-0.903g
+Mass,Loaded_CG,"(38.000, 0.0017, 0.287)",mm,SW2026_BOM_VERIFIED,TARGET_38_PM_0.5
+Mass,Ixx_Iyy_Izz_Ixz,0.000993 / 0.000886 / 0.001859 / -0.000047,kg*m^2,SW2026_BOM_VERIFIED,IYY_VS_F4_0.000880_+0.70PCT
+Interface,CoPin_Force_Point,"(-182.0, 0.0, -32.0)",mm,ASSUMPTION_PROVISIONAL,VERIFY_TOP_VS_CENTER
+Interface,Rear_Roller_Contact,"(126.0, +/-160.0, -5.665)",mm,ASSUMPTION_PROVISIONAL,VERIFY_ON_LAUNCHER
+Interface,Contact_Spacing_ds_and_dh_vert,301.22 / 72.80 (tol 72.2..73.4),mm,CAD_VERIFIED,GE_300_AND_LE_75
+Interface,ZeroSpeed_LiftOff_Limit_aMax0_mu0_0p1_0p2,10.141 / 9.302 / 8.462,m/s^2,SIM_UNILATERAL,EXCEEDING_INVALIDATES_IC
+Interface,Impulse_dq_per_0p01Ns_Axial_Normal,0.711 / 2.407,rad/s,SIM_PREDICTED,HIGH_NORMAL_SENSITIVITY
+Interface,Clearance_rearDrop_and_finiteRail,0/3000 (0.00%) / 0/3000 (0.00%),count,SIM_PREDICTED,PASS_IN_MODEL
+Interface,Clearance_pinBellyDrop_DatumA_to_DatumB_phi8,932 (31.07%) to 1850 (61.67%) / 3000,count,SIM_PREDICTED,HOLD_VERIFY_PIN_DATUM
+Interface,Clearance_HypFlip_WithRebound_DatumA,907 / 3000 (30.23%) [NoReb 32/3000 UNVERIFIED],count,HYPOTHESIS_ONLY,NOT_ACTUAL_PASS_RATE
+Interface,Clearance_SledDeck_m12mm_vs_Belly,"66 / 3000 (2.20%, min -4.08 mm)",count,SIM_PREDICTED,VERIFY_SLED_HEIGHT
+Interface,SlotExit_Down12mm_First0p5mmSlack_vs_EndDelay,3000/3000 FAIL (max 4.52mm) vs 256/3000,count,SIM_SEPARATED,MUST_BE_AFT_OPENING
+Flight,MC3000_F5_rangeCG_mean_med_P10_P90,5.865 / 5.864 / 5.275 / 6.456,m,SIM_PREDICTED,VS_F4_5.845_+20.4mm
+Flight,MC3000_F5_scoreRail_mean_med_P10_P90,5.541 / 5.539 / 4.951 / 6.132,m,SIM_PREDICTED,VS_F4_5.521_+20.4mm
+Flight,MC3000_Stall_Risk_Deltas_F4_to_F5,liftLimit 825->876 | globalProxy 13->18 | outside 13->20 | dive 35->40,count,SIM_ATTRIBUTED,DRIVEN_BY_-0.903g_MASS
+Flight,Steady_Trim_V_SM_LD,5.007 m/s / 8.46% / 4.799,-,SIM_PREDICTED,DAMPED_MODES
+Manufacturing,B2_Mapping_LaserGap_Budget,FIXED / min_gap=2.500 mm / 85.00 RMB,-,DXF_VERIFIED,PASS

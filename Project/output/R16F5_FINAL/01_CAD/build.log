@@ -1,0 +1,33 @@
+=== F5_Update [apply] ===
+Source F4 ASM : C:\Users\18008\Desktop\Aerospace\Project\output\R16F4_FINAL\01_CAD\R16F4_FINAL.SLDASM
+Target F5 ASM : C:\Users\18008\Desktop\Aerospace\Project\output\R16F5_WORK\01_CAD\R16F5_FINAL.SLDASM
+Total F4 parts: 67 (60 geometry-retained, 7 locally modified)
+  MODIFY: F5_BalanceBed.SLDPRT
+  MODIFY: F5_HookBase.SLDPRT
+  MODIFY: F5_DriveFrameF.SLDPRT
+  MODIFY: F5_DriveFrameA.SLDPRT
+  MODIFY: F5_HookREF.SLDPRT
+  MODIFY: F5_ShoeR.SLDPRT
+  MODIFY: F5_ShoeL.SLDPRT
+SolidWorks Revision: 34.4.1
+Currently open SW documents: 68
+Copied 68 F4 native files into F5 and redirected all 67 assembly references cleanly.
+  Updated box F5_BalanceBed: vol=1040.0 mm3, est=0.139360 g
+  Updated box F5_HookBase: vol=1152.0 mm3, est=0.617472 g
+  Updated box F5_DriveFrameF: vol=576.0 mm3, est=0.077184 g
+  Updated box F5_DriveFrameA: vol=576.0 mm3, est=0.077184 g
+  HookREF: vol=835.000->835.000, bbox X=[-199.00,-165.00] Y=[-5.00,5.00] Z=[-35.00,-28.00]
+  ShoeR: vol0=660.232 -> vol1=2100.232 mm3 (delta=1440.000, exp 1440.0), bbox X=[110.00,128.00] Y=[152.00,168.00] Z=[-5.950,3.226]
+  ShoeL: vol0=660.232 -> vol1=2100.232 mm3 (delta=1440.000, exp 1440.0), bbox X=[110.00,128.00] Y=[-168.00,-152.00] Z=[-5.950,3.226]
+Reopen F5 ASM: errors=0 warnings=0
+Interferences (excluding coincident): 0
+Extracted SW mass properties (67 parts) & 2840 mesh vertices
+Exported Plan.bmp, Side.bmp, Perspective.bmp
+  Exported STEP: R16F5_FINAL.step (8196827 bytes)
+  Exported STEP: R16F5_Body.step (670649 bytes)
+  Exported STEP: R16F5_Wing.step (7080004 bytes)
+  Exported STEP: R16F5_HT.step (174589 bytes)
+  Exported STEP: R16F5_VT.step (256549 bytes)
+  Exported STEP: R16F5_HookREF.step (64252 bytes)
+Exported 7 modified part STEPs into 04_Analysis/parts/
+ALL F5 CAD OPERATIONS & VERIFICATION PASSED (0 errors, 0 warnings, 0 interferences)

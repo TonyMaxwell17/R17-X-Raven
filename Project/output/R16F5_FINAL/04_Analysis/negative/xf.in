@@ -1,0 +1,15 @@
+PLOP
+G
+
+LOAD main.dat
+PANE
+OPER
+VISC 41105
+ITER 180
+PACC
+xf.pol
+
+ALFA -13.4
+PACC
+
+QUIT

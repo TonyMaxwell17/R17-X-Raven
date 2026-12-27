@@ -1,0 +1,44 @@
+{
+  "release": "HOLD",
+  "scope": "Evidence consistency only. No physical tests or native CAD execution.",
+  "verified_inputs": 188,
+  "original_bytes_NOT_preserved": [
+    "SW/R17_FINAL.SLDASM"
+  ],
+  "unchanged_source_files": 107,
+  "secondary_post_export_reopen": "incomplete",
+  "max_native_numeric_difference": 1.8189894035458565e-12,
+  "R17_FINAL": {
+    "solids": 77,
+    "SW_max_abs_delta_V_mm3": 5.904579892160655,
+    "SW_max_delta_CG_mm": 0.02459771928377632
+  },
+  "R17_Body": {
+    "solids": 30,
+    "SW_max_abs_delta_V_mm3": 0.020735923695809788,
+    "SW_max_delta_CG_mm": 0.0020342851282130437
+  },
+  "nominal_clear_operations": 11,
+  "grid_residual_mm": {
+    "0_0.5": 4.626177527881829,
+    "0_1": 1.5504392742937616,
+    "-12.8_0.5": 11.371053449372576,
+    "-12.8_1": 7.6932758248450615
+  },
+  "paired_batches_checked": 27,
+  "A_distance_m": [
+    3.956490776114082,
+    4.43498621176931,
+    4.873619432087112
+  ],
+  "A_deep_steep_fail_out": [
+    57.0,
+    1298.0,
+    0.0,
+    57.0
+  ],
+  "priced_materials_CNY": 82.5,
+  "drawings/R17X_Bay_A.pdf": 4,
+  "manufacture/layout.pdf": 4,
+  "consistency_checks": "passed with listed exceptions"
+}

@@ -1,0 +1,100 @@
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\analysis\A_1_trial_entry.step(14489 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\analysis\A_2_before_seal.step(15195 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\analysis\A_3_trial_closed.step(15195 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\analysis\B_rejected_1_closed.step(21302 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\analysis\B_rejected_2_unlock.step(21302 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\analysis\B_rejected_3_lift.step(21302 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\analysis\B_rejected_4_swap.step(17552 ents)  Write  Done
+
+             stage         moving    fixed  gap_mm  intersection_mm3
+A_closed_forbidden 22x12x12_sweep DeckSeal     0.0             264.0
+       B_forbidden     original22   xfront     0.0              76.8
+       B_forbidden     original22     xaft     0.0              76.8
+       B_forbidden     original22     left     0.0              37.6
+       B_forbidden     original22    right     0.0              37.6
+       B_forbidden     original22  keeper0     0.0              24.0
+       B_forbidden     original22  keeper1     0.0              24.0
+[46.25, 40.99164256820681, 0.7899565682068044, np.float64(0.8307494264517362), np.float64(41.822391994658545), np.float64(0.39112496537275715), np.float64(46.24999999999999), np.float64(-0.0014042326312901413), np.float64(2.1866074471630164), np.float64(0.0013283869700717716), np.float64(-2.130109055938398e-10), np.float64(-4.867045165780536e-05), np.float64(-2.130109055938398e-10), np.float64(0.0007722351934322761), np.float64(6.524118681039598e-10), np.float64(-4.867045165780536e-05), np.float64(6.524118681039598e-10), np.float64(0.0020816015595395087)]

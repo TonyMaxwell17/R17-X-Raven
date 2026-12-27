@@ -1,0 +1,25 @@
+=== R17_SW_Builder (SolidWorks 2026 Native CAD Build & Verify) ===
+CAD Dir : C:\Users\18008\Desktop\Aerospace\Project\output\R17_Raven_Reconcile_20261226_221500\03_CAD_R17_R4_1
+Design  : Raven_R4.1 | AG03_C085 840mm | NACA0005 it=+2.00 | Shoe+6mm BirchCap0.8 | Bal@-248
+Manifest parts: 81
+SolidWorks Revision: 34.4.1
+  [01] ShoeR (Balsa) -> OK
+  [02] ShoeCapR (Birch) -> OK
+  [03] ShoeL (Balsa) -> OK
+  [04] ShoeCapL (Birch) -> OK
+  [05] BlockSPACE (Reference) -> OK
+Prepared 81 parts (5 new native SLDPRT + 76 copied F5 fwd-fuse SLDPRT).
+Saved master assembly: C:\Users\18008\Desktop\Aerospace\Project\output\R17_Raven_Reconcile_20261226_221500\03_CAD_R17_R4_1\SW\R17_FINAL.SLDASM
+Reopen R17 ASM: errors=0 warnings=0
+Assembly Envelope: X=[-326.00,365.60] (L=691.60mm) | Y=[-419.43,419.43] (Span=838.86mm) | Z=[-37.00,109.80] (H=146.80mm)
+Total SW Dry Solid Mass (excl Film/HookREF/BlockSPACE): 22.478 g
+Interferences (excluding coincident): 0
+Extracted SW mass audit (81 parts) & 3162 CAD mesh vertices.
+Rendered Plan.bmp, Side.bmp, Perspective.bmp, Front.bmp (1680x1080)
+  Exported STEP: R17_FINAL.step (6775419 bytes)
+  Exported STEP: R17_Body.step (689659 bytes)
+  Exported STEP: R17_Wing.step (5800213 bytes)
+  Exported STEP: R17_HT.step (123002 bytes)
+  Exported STEP: R17_VT.step (148842 bytes)
+  Exported STEP: R17_HookREF.step (64207 bytes)
+=== ALL R17 SOLIDWORKS 2026 CAD BUILD & VERIFICATION PASSED (0 errors, 0 warnings, 0 interferences) ===

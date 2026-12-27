@@ -1,0 +1,132 @@
+{
+  "hash_records_checked": 454,
+  "changed": [],
+  "bytecode_matches_source": [
+    {
+      "path": "C:\\Users\\18008\\Desktop\\Aerospace\\Project\\output\\R17_Independent_20261226_091110_808\\f5_config.py",
+      "sha256": "8fbb2dbc26c091c81134ad2b167667f84921c892bb2042baad7f961d53e0e483"
+    },
+    {
+      "path": "C:\\Users\\18008\\Desktop\\Aerospace\\Project\\output\\R17_Independent_20261226_091110_808\\f5_flight.py",
+      "sha256": "45d32a70950c6bf11c55b58467d0cd66d7d7acf408bb2e184d6cf55f5bb92a93"
+    },
+    {
+      "path": "C:\\Users\\18008\\Desktop\\Aerospace\\Project\\output\\R17_Raven_Reconcile_20261226_221500\\cfg3.py",
+      "sha256": "72102ffb88f05f605f4d6444ec2aacf09d867cf57508a45a1cabcc60413eac8b"
+    },
+    {
+      "path": "C:\\Users\\18008\\Desktop\\Aerospace\\Project\\output\\R17_Raven_Reconcile_20261226_221500\\contact3.py",
+      "sha256": "4f3dfb704bba883b98e9575e7bd322be72e3e56c357880ceb78526aacc2a2851"
+    },
+    {
+      "path": "C:\\Users\\18008\\Desktop\\Aerospace\\Project\\output\\R17_Raven_Reconcile_20261226_221500\\exact.py",
+      "sha256": "671e7a3ebdfaa0d1e8e1e921af6fbe51511bd92619989e2051ce9c3293159dcb"
+    },
+    {
+      "path": "C:\\Users\\18008\\Desktop\\Aerospace\\Project\\output\\R17_Raven_Reconcile_20261226_221500\\step3_unified_physics_and_design_screen.py",
+      "sha256": "b7a4ed1b350d8be565f39c136255ddc8aa36f941c0c1a9d85863dc15241b6ca4"
+    }
+  ],
+  "cloud_size": 3162,
+  "cloud_part_count": 81,
+  "hull_part_counts": {
+    "WR_Rib11": 34,
+    "WL_Rib11": 34,
+    "FilmL_out": 29,
+    "FilmR_out": 29,
+    "Fin": 25,
+    "Taper": 6,
+    "WL_LE": 6,
+    "WR_LE": 5,
+    "HookREF": 4,
+    "Stab": 4,
+    "SideR": 4,
+    "SideL": 4,
+    "WR_TE": 1
+  },
+  "samples": 2820,
+  "sample_cg_min_mm": 44.74553920367066,
+  "sample_cg_max_mm": 47.977321703981865,
+  "samples_outside_trim_window": 1299,
+  "shoe_angle_deg": 7.570586913683288,
+  "shoe_x_mm": 125.74367148989681,
+  "shoe_z_mm": -4.852684166657208,
+  "raw_alpha_max_above12": 57,
+  "raw_alpha_max_above18": 24,
+  "timestep_deltas": [
+    {
+      "name": "A_t0_d0",
+      "max_quantile_delta_mm": 0.003023172543414887,
+      "d_deep": 0,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": []
+    },
+    {
+      "name": "A_t0_d3",
+      "max_quantile_delta_mm": 0.0032268746998909137,
+      "d_deep": 0,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": []
+    },
+    {
+      "name": "A_t1_d0",
+      "max_quantile_delta_mm": 0.0034191969313646098,
+      "d_deep": -1,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": [
+        2666
+      ]
+    },
+    {
+      "name": "A_t1_d3",
+      "max_quantile_delta_mm": 0.002755215305239034,
+      "d_deep": 0,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": []
+    },
+    {
+      "name": "A_t2_d0",
+      "max_quantile_delta_mm": 0.0031572670580182205,
+      "d_deep": 0,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": []
+    },
+    {
+      "name": "A_t2_d3",
+      "max_quantile_delta_mm": 0.002865921144845629,
+      "d_deep": 0,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": []
+    },
+    {
+      "name": "A_t3_d0",
+      "max_quantile_delta_mm": 0.0030547134164393697,
+      "d_deep": 0,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": []
+    },
+    {
+      "name": "A_t3_d3",
+      "max_quantile_delta_mm": 0.049548674297739126,
+      "d_deep": 0,
+      "d_steep": 0,
+      "d_wins": 0,
+      "d_out": 0,
+      "deep_changed_indices": []
+    }
+  ]
+}

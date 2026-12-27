@@ -1,0 +1,18 @@
+=== F5_Update [verify] ===
+Source F4 ASM : C:\Users\18008\Desktop\Aerospace\Project\output\R16F4_FINAL\01_CAD\R16F4_FINAL.SLDASM
+Target F5 ASM : C:\Users\18008\Desktop\Aerospace\Project\output\R16F5_FINAL\01_CAD\R16F5_FINAL.SLDASM
+Total F4 parts: 67 (60 geometry-retained, 7 locally modified)
+  MODIFY: F5_BalanceBed.SLDPRT
+  MODIFY: F5_HookBase.SLDPRT
+  MODIFY: F5_DriveFrameF.SLDPRT
+  MODIFY: F5_DriveFrameA.SLDPRT
+  MODIFY: F5_HookREF.SLDPRT
+  MODIFY: F5_ShoeR.SLDPRT
+  MODIFY: F5_ShoeL.SLDPRT
+SolidWorks Revision: 34.4.1
+Currently open SW documents: 0
+Relinked 67 assembly references into C:\Users\18008\Desktop\Aerospace\Project\output\R16F5_FINAL\01_CAD
+Reopen F5 ASM: errors=0 warnings=0
+Interferences (excluding coincident): 0
+Extracted SW mass properties (67 parts) & 2840 mesh vertices
+F5 CAD VERIFY PASSED (67 parts, 0 errors, 0 warnings, 0 interferences)

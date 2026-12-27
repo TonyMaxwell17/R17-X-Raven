@@ -1,0 +1,12 @@
+Intersections 184 [] [['Spar', 'WingSeat0', 1.1462664279023953e-13], ['Spar', 'WingSeat1', 7.022930723471555e-14], ['Rib08_Front', 'WingSeat0', 9.953940410498703e-14], ['Rib08_Rear', 'WingSeat0', 8.216130464642406e-14], ['Rib09_Front', 'WingSeat1', 8.475474855689523e-14], ['Rib09_Rear', 'WingSeat1', 8.217570543608474e-14], ['Horizontal_Stabilizer', 'TailSeat0', 1.5582722720639763e-14], ['Horizontal_Stabilizer', 'TailSeat1', 1.4209553613032564e-14], ['Vertical_Stabilizer', 'TailSeat0', 0.4736153572173243], ['Vertical_Stabilizer', 'TailSeat1', 0.4736153572045107], ['Floor', 'WingSeat0', 14.021892838855505], ['Floor', 'WingSeat1', 14.021892838855507], ['Deck', 'WingSeat0', 0.0], ['Deck', 'WingSeat1', 0.0], ['Deck', 'TailSeat0', 0.0], ['Deck', 'TailSeat1', 0.0], ['SideL', 'WingSeat0', 0.049968739142956416], ['SideL', 'TailSeat0', 0.04998935334023266], ['SideR', 'WingSeat1', 0.049968739142956416], ['SideR', 'TailSeat1', 0.04998935334023266], ['Former04', 'WingSeat0', 0.9995700554729968], ['Former04', 'WingSeat1', 0.9995700554729968]]
+Shape count 66
+TypeError: Unregistered type : Bnd_Box::Limits
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\18008\Desktop\Aerospace\Project\tmp\UNNC_trim\check.py", line 24, in <module>
+    print('Tray',check['Tray'].Get())
+                 ^^^^^^^^^^^^^^^^^^^
+TypeError: Unable to convert function return value to a Python type! The signature was
+	(self: OCP.OCP.Bnd.Bnd_Box) -> Bnd_Box::Limits

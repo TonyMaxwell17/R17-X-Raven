@@ -1,0 +1,34 @@
+{
+  "cost_RMB": 82.5,
+  "nominal_remaining_RMB": 17.5,
+  "stock_items": 6,
+  "flight_CAD_mapped": 79,
+  "blanks": 123,
+  "adhesive_g": 2.14,
+  "combos": {
+    "extra_B2": 91.5,
+    "extra_B4": 95.5,
+    "extra_B2_and_B4": 104.5,
+    "extra_B2_and_B1": 99.0
+  },
+  "film_wrap_max_mm": 302.33866,
+  "film_effective_gsm": 63,
+  "film_g_from_audit_area": 14.5437039846,
+  "pad_t_mm": {
+    "L": 1.0000054347826086,
+    "R": 0.9999813179347826
+  },
+  "pad_bend_MPa": {
+    "1": 8.19,
+    "2": 2.0475
+  },
+  "sources": {
+    "output\\R17X_BayReview_20261227\\manufacture\\Materials\\2627_AERO1004_Sem1 Launch Presentation.pdf": "20e9d89a6fc218ffa53a75c121236a042c7315af9aed3f5fdf2e3405c083c18a",
+    "output\\R17X_BayReview_20261227\\manufacture\\Materials\\UNNC_Week1_Project Materials Budget Costs.pdf": "0d9daebaecf5e112a2fc5285bea239a2513a5dbccfa05f4a9ce3540165d00667",
+    "output\\R17X_BayReview_20261227\\inputs\\output\\R17_Raven_Reconcile_20261226_221500\\03_CAD_R17_R4_1\\sw_parts_audit.csv": "371e05c81cbd8e7b8a59d180646d5c70ad1f8131879d56ce40310e34563ef3b8",
+    "output\\R17X_BayReview_20261227\\inputs\\output\\R17_Raven_Reconcile_20261226_221500\\03_CAD_R17_R4_1\\r4_1_corrected_bom.csv": "2b17383b659a7e00c0f55671209545d57df637524d59d14fcd6f1e91469104e8",
+    "output\\R17X_BayReview_20261227\\inputs\\output\\R17_Raven_Reconcile_20261226_221500\\03_CAD_R17_R4_1\\R17_FINAL.step": "b2feaefafa9ffb085567c85e1e07bee33ac46ab623ad54c2fad134d16506209f",
+    "output\\R17X_BayReview_20261227\\inputs\\output\\R17_Raven_Reconcile_20261226_221500\\03_CAD_R17_R4_1\\sw_pts_raw.csv": "9348c0959e69b0a8152aa01aaa93e53f9d52d13216ab2190f9bf92e4ff26a7e5",
+    "output\\R17X_BayReview_20261227\\cad\\A\\SW\\R17.sldmat": "5bafedb8cc42dc00c1a3dd0151b9594274d5b71c2cf36a5403d6070e498d2d52"
+  }
+}

@@ -1,0 +1,87 @@
+UNNC AERO1004 Group 04 — R16-F5 FINAL Assembly & Fabrication Workcard
+========================================================================
+STATUS: INTERFACE PROVISIONAL / HOLD FOR FULL-SHEET CUTTING & CATAPULT LAUNCH
+        MACHINABLE NOW (OK TO CUT): Test coupons ONLY + Page 4 non-energized 1:1 gauge.
+        ON HOLD (DO NOT CUT YET):   Full flight sheets (especially HookBase, DriveFrames, Shoes).
+
+0. MANDATORY PRE-CUT GATES (DO NOT SKIP)
+   0A. Launcher & Standard Hook Physical Measurement Gate (Page 4 of R16F5_1to1.pdf + hook_pin_gauge_spec.csv):
+       - Print R16F5_1to1.pdf at exact 100% scale; verify 100.0 mm bar with steel ruler.
+       - Cut the 1:1 non-energized Co-Pin Interface Gauge from stiff card/scrap ply.
+       - Place on UN-ENERGIZED school launcher (NO rubber bands installed!).
+       - Measure and record:
+         (i)  Co-pin shaft diameter phi_pin & vertical datum (distinguish PIN CENTER vs PIN TOP EDGE vs HOOK CONTACT Z);
+              WARNING: If phi=8 mm pin CENTER is at Z=-32, pin TOP is at Z=-28 (0.0 mm gap to HookBase, 61.7% belly-hit risk!).
+         (ii) Actual school hook opening direction (MUST be aft-opening; closed 12 mm downward U-slot fails 3000/3000 at first 0.5 mm slack),
+              upper slot-wall constraint (whether it pulls downward on pin), base footprint (<=36x16 mm), and real hook mass.
+         (iii) Co-pin release kinematics: drop distance, delay, flip pivot, REBOUND, and sled deck clearance below pin.
+         (iv) Static elastic pull force -> confirm zero-speed acceleration a0 <= 10.14 m/s^2 (mu=0, F_pull <= 0.543 N)
+              or <= 8.46 m/s^2 (mu=0.2, F_pull <= 0.473 N) to prevent premature nose lift-off!
+   0B. Laser Kerf & Test Coupon Gate (OK TO CUT NOW from B2/B4/P2/M5 DXF):
+       - Cut ONLY coupons first: Coupon_RootRib8mm_A/B (B2), Coupon_Rib4mm (B2),
+         Coupon_Spar4x7p5 (B4), Coupon_JoinerP2_A/B (P2), Coupon_M5_Tail (M5).
+       - Verify B4 spar + dual P2 joiner stack (8.0 mm nominal) dry-fits cleanly into
+         Coupon_RootRib8mm without forcing or excessive slop; adjust kerf if needed.
+       - Practice slicing/sanding Coupon_M5_Tail to 3.80 mm HT profile before touching Stab.
+   0C. Bond Peel Coupon:
+       - Glue a scrap P2 strip to B1/B2 balsa and test pull/peel strength >= 5 N.
+
+1. FUSELAGE BOX & F5 3-FRAME FORWARD CO-PIN HOOK BAY (ALL JOINTS BONDED)
+   - Cut B1 SideL/R (526x20), Belly (512x16), DeckWing (236x16), DeckSeal (232x16),
+     F5 shortened BalanceBed (65x16, X=-259..-194), Bow0/1/2, LapL/R, FinKey.
+   - Cut B2 bulkheads (verify exact IDs in layout.csv — B2 name bug fixed in F5!):
+     End (16x2 NOSE END-CAP at X=-326..-324, center -325, Z=-19..-17),
+     Frame0 (16x12.625 @ -311), Frame1 (16x16.75 @ -278),
+     DriveFrameF (16x18 @ -194..-192), Frame2 (16x18 @ -175..-173, UNCHANGED),
+     DriveFrameA (16x18 @ -166..-164), Frame3 (@ -37), Frame4 (@ 45.5),
+     Frame5 (@ 124), Frame6 (@ 181), TailWeb (11.193x12.392), KeyWeb (6.695x7.144).
+   - Build straight box over 1:1 Page 1 template:
+     * Bond End (nose cap at X=-326..-324) and Bow0/1/2 cleanly at nose tip.
+     * Bond BalanceBed flush on Belly from X=-259 to X=-194 (ZERO overlap with DriveFrameF).
+     * Bond 3-frame shear box over the co-pin zone: DriveFrameF (-194..-192),
+       Frame2 (-175..-173), DriveFrameA (-166..-164) tightly to Belly & both Sides.
+     * Bond P2 HookBase (36x16, X=-200..-164) centered under Belly spanning all 3 frames.
+     * Do NOT close DeckSeal until final CG & ballast weighing (Step 6) is complete!
+   - Tapered boom (X=200..354.75): dry-fit TaperSideL/R, TaperDeck (with 1x10 FinKey slot),
+     TaperFloor around removable Page 3 boom spacers; bevel 1 mm edges, bond with LapL/R.
+
+2. WING (PRESERVED F4 AG03 155 x 694 mm, +2 deg INCIDENCE, 3 deg DIHEDRAL/SIDE)
+   - Build LH & RH panels over Page 3 1:1 wing plan: B4 main spars (347x7.5),
+     B4 LE (347x5.2), B2 TE (347x10), 18 B2 ribs (Rib00 = 8 mm slot, Rib01..08 = 4 mm).
+   - Sand LE & TE to AG03 sanding gauge (Page 3).
+   - Join panels at 3.0 deg/side on Page 3 dihedral jig using dual P2 V-joiners
+     (JoinerF & JoinerA, bonded front & aft of main spar inside Rib00 8 mm slots).
+   - Bond B1 underwing pads (PadR/L, X=36..130, Y=+/-152..168, 1504 mm^2/side) directly
+     straddling WR/WL_Rib04 (Y=+/-159.78) and overlapping WR/WL_Spar (X=44..49).
+   - Cover wing with EasyCoat 60 gsm (2 panels 365x330 mm); keep washout 0 deg.
+
+3. F5 EXTENDED LAMINATED B4 REAR SHOES (PROVISIONAL PENDING LAUNCHER CHECK)
+   - Laminate 4x B4 profile plies (ShoeR_Ply1..4) with thin PVA/aliphatic glue clamped flat
+     to form 16 mm wide right shoe (X=110..128, sole sloped 8.1 deg, Z_rear=-5.665 @ X=126;
+     max protrusion below ACTUAL wing lower surface = 9.81 mm @ X=128, Y=168; 9.15 mm @ X=126, Y=160).
+   - Repeat with ShoeL_Ply1..4 for left shoe (est. lamination glue mass 0.04-0.08 g total for both sides).
+   - Verify sole angle against Page 3 8.1 deg Shoe Sole Jig (+/-0.5 deg) and height tolerance (+/-0.3 mm)
+     so dh_vert stays in [72.2, 73.4] mm <= 75.0 mm; bond to PadR/L (288 mm^2/side).
+
+4. EMPENNAGE (M5 FOAM + B4 TAILSPAR + B1 FINKEY)
+   - Slot M5 Stab (286x52) for B4 TailSpar (286x2) BEFORE airfoil sanding; sand to HT 3.80 mm.
+   - Sand M5 Fin (56->48 x 112) using Page 3 root/tip gauges.
+   - Bond Saddle (B4), Stab @ +0.55 deg using Page 3 4x HT incidence jig, FinKey, FinCollar,
+     and Fin square to 90 deg using Page 3 Fin square.
+
+5. SCHOOL HOOK INSTALLATION (PROVISIONAL)
+   - Bond school-issued hook centered on HookBase MARK crosshair at X=-182, Y=0
+     (assumed load point Z=-32.0, bottom Z=-35.0 mm). All joints bonded; NO fasteners.
+
+6. WEIGHING, BALLAST & FINAL CG BALANCE (TARGET X_CG = 38.0 +/- 0.5 mm)
+   - NOTE ON BOM MASS DEFINITION: Nominal dry mass 38.3061 g @ X=59.580 mm ALREADY INCLUDES
+     the estimated school hook (HookREF = 1.00 g @ X=-182), estimated adhesives (1.95 g), and Group04 mark (0.04 g),
+     and EXCLUDES ONLY the independent ballast (BlockSPACE, nominal 3.2040 g @ X=-220).
+     (Bare CAD structure without hook/glue/mark = 35.3161 g.)
+   - Weigh the ACTUAL completed airframe WITH real school hook bonded (before adding ballast),
+     measure its actual dry CG X0 on a knife-edge balance, and enter both into 03_Assembly/Balance.html.
+   - Add exact computed ballast inside BlockSPACE (36x12x12 mm, center X=-220, Z=-18 mm;
+     nominal 3.204 g -> min density 0.618 g/cm^3 -> clay/putty/steel shot fits easily).
+   - Verify loaded mass ~ 41.51 g, X_CG = 38.0 +/- 0.5 mm, Y_CG ~ 0 mm.
+   - Bond ballast solidly to BalanceBed, then glue DeckSeal closed.
+   - Re-verify 700 x 700 x 250 mm box fit (CAD: 680.75 x 693.05 x 149.00 mm).

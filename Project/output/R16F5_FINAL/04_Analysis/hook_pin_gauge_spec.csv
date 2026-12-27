@@ -1,0 +1,9 @@
+ID,Physical_Parameter,Current_F5_Assumption,Unit,Why_Critical_for_Release_Gate
+G1,Co-pin shaft diameter (phi_pin),Assumed 4..8 mm,mm,"Determines pin top edge height Z_top = Z_center + phi/2; if Z_center=-32 and phi=8, pin top is flush with HookBase (-28 mm)!"
+G2,Pin vertical datum (top edge vs centerline height above rail),Assumed contact Z=-32,mm,Shifts EVERY belly & HookBase clearance 1:1 by pin radius R!
+G3,Real school hook opening direction & internal slot profile,Assumed aft-opening,sketch+mm,Closed 12mm downward U-slot fails 3000/3000 at first 0.5mm slack; hook MUST open aft cleanly.
+G4,"Real hook overall height, base footprint & mass","Assumed 34x10x7mm, 1.0g","mm, g",Must fit P2 HookBase (36x16mm); actual hook mass updates Balance.html calibration.
+G5,Upper slot-wall constraint check (does hook pull DOWN on pin?),Unverified,yes/no,"If open below & above, a0 > 10.14 m/s^2 lifts nose off prematurely; if upper wall constrains, adds sliding drag & snag impulse."
+G6,"Co-pin release kinematics: drop distance, delay, flip pivot & REBOUND",Unverified (12.5mm/35ms; 17.5deg/42mm is HYPOTHETICAL),"mm, ms, deg",Straight 12.5mm drop has 31.1%..76%+ belly-hit risk; flip WITH rebound also degrades clearance sharply!
+G7,Carriage/sled upper surface clearance below pin center,Assumed >= 12 mm,mm,Verify sled top clears HookREF (-35) and fuselage belly (-26) across full brake distance.
+G8,Static elastic pull force at actual draw length,Must yield a0 <= 10.1 m/s^2,N,F_pull_static <= 0.42 N at v=0 prevents premature nose lift-off off co-pin.

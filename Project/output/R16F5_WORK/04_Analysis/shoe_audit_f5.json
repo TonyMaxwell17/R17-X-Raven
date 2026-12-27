@@ -1,0 +1,30 @@
+{
+  "shoe_bbox_height_mm": 9.176,
+  "max_protrusion_below_actual_wing_mm": 9.809,
+  "max_protrusion_location": {
+    "X": 128.0,
+    "Y": 168.0,
+    "Z_wing_lo": 3.859,
+    "Z_sole": -5.95
+  },
+  "min_protrusion_below_actual_wing_mm": 6.776,
+  "contact_pt_126_160_protrusion_below_wing_mm": 9.146,
+  "max_protrusion_below_pad_mm": 8.809,
+  "bond_area_shoe_to_pad_mm2": 288.0,
+  "bond_area_pad_to_wing_mm2": 1504.0,
+  "lamination_seam_area_per_side_mm2": 393.79,
+  "lamination_glue_mass_both_sides_g": {
+    "min": 0.0394,
+    "nom": 0.0591,
+    "max": 0.0788
+  },
+  "lamination_glue_cg_shift_mm": 0.116,
+  "load_path": "Roller (X=126, Y=+/-160) -> 4-ply B4 Shoe (X=110..128, Y=152..168) -> B1 PadR/L (X=36..130, 1504 mm^2) -> direct straddle over B2 WR/WL_Rib04 (Y=+/-159.78) + B4 WR/WL_Spar (X=44.0..48.9)",
+  "worst_launch_Nr_per_shoe_N": 0.399,
+  "rib04_bending_at_spar_MPa": 1.318,
+  "shoe_pad_friction_peel_MPa": 0.0008,
+  "tolerance_dh_vert_range_mm": [
+    72.2,
+    73.4
+  ]
+}

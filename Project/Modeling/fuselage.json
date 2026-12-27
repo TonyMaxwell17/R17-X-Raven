@@ -1,0 +1,8 @@
+{
+ "nose_x": -145, "end_x":405, "outer_width":12.8,
+ "side_sheet":0.8, "deck_sheet":0.8, "former_sheet":1.6,
+ "wing_seat_sheet":1.6, "tail_seat_sheet":1.6,
+ "nose_depth":10, "pod_depth":20, "end_depth":5.6,
+ "window_margin":3.2, "windows":true,
+ "bulkheads":[-140,-100,-58,-12,12,54,92,116,176,236,296,336,389,402]
+}

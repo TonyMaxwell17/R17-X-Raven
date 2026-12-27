@@ -1,0 +1,2 @@
+﻿run_id,M_g,X0_mm,mb_g,xb_mm,yb_mm,L_mm,W_mm,H_mm,gap_mm,squeeze_mm,dM_g,dX0_mm,dmb_g,dxb_mm,dBlock_g,dDeck_g,dTail_g,BlockBond_g,BlockBond_x_mm,BlockBond_y_mm,BlockBond_z_mm,uniform_box,approval_id,material_lot,balance_id,cal_date,display_step_g,bias_g,range3_g,operator,date,comment
+EXAMPLE_NOT_MEASURED,40.201686,58.0670252272521,1.6144922264743164,-248,0,20,12,11.8,0.20,0.25,0.010,0.050,0.010,0.25,0.005,0.005,0.010,0.06,-248,0,-23.9,yes,UNCONFIRMED,,,,,,,,,DESIGN_ONLY

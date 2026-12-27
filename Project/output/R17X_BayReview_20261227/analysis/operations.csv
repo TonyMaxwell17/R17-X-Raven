@@ -1,0 +1,12 @@
+action,reverse,checks,contacts,min_positive_mm,max_intersection_mm3
+A01 dry entry,False,84,1,0.1000000000000014,0.0
+A02 remove before bonding,True,84,1,0.1000000000000014,0.0
+A03 replace,False,84,1,0.1000000000000014,0.0
+A04 close,False,29,8,5.0,0.0
+B01 closed,False,678,39,0.1999999999999769,0.0
+B02 unlock,False,645,13,0.1999999999999731,0.0
+B03 lift,False,360,2,0.1999999999999886,0.0
+B04 extract,False,70,1,0.3999999999999772,0.0
+B05 insert same envelope,True,70,1,0.3999999999999772,0.0
+B06 lower,True,360,2,0.1999999999999886,0.0
+B07 relock,True,645,13,0.1999999999999769,0.0

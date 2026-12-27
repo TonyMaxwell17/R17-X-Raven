@@ -1,0 +1,84 @@
+1 Lectures & Links 
+Review the lecture from John Dominy on the project 
+https://en.wikipedia.org/wiki/Material_selection 
+https://www.youtube.com/watch?v=sVaDvS33Z5Q 
+https://www.youtube.com/watch?v=JjQ5hTx0cyg 
+2 Helpful formulas 
+ 
+Material performance index for bending – Pcr = √𝜎𝜌⁄ 
+ 
+See material selection link above – and see slides from MMME1049 design lectures 
+See also structures sheet for sizing formulas 
+3 Material property data 
+ 
+MMME1050 PP1 Material Properties               
+Material Density   Tensile Strength   Young's Modulus 
+  kg/m3   MPa COV   GPa COV 
+Balsa Sheet - 0 160   14.5 24%   3.26 29% 
+Balsa Sheet - 90     2.56 9%   0.16 7% 
+                
+Plywood sheet - 0 750   79.4 13%   11.2 7% 
+Plywood sheet - 90     98.2 8%   11.9 6% 
+Plywood sheet - Av.     88.8     11.5   
+                
+Depron foam 50   1.04 7%   0.05 11% 
+                
+Aluminium 6061 (not available for the project!) 2700   350     65  
+        
+4 Standard Parts available 
+• Rubber bands for joining things 
+• M3 x 42mm nylon cheese head bolts (can be cut to length) 
+• M3 nylon nuts (no CAD – or just use the steel one) 
+• M3 t-nuts (like the ones on the BMM coursework) 
+MMME1050 – Integrating project 
+Cheat Sheet 05 – Design, Materials & Manufacture 
+ 
+5 Materials available & Costs 
+ 
+Item Type Imperial 
+Nominal 
+thickness 
+(mm) 
+Length (mm) Dimensions Cost 
+Balsa Sheet - Medium 1/32" 0.8 915 100 x 915 £ 2.55 
+Balsa Sheet - Medium 1/16" 1.6 915 100 x 915 £ 2.78 
+Balsa Sheet - Medium 3/32" 2.4 915 100 x 915 £ 3.23 
+Balsa Sheet - Medium 1/8" 3.2 915 100 x 915 £ 3.48 
+           
+Plywood Sheet - Birch  2 300 300 x 300 £ 4.30 
+Plywood Sheet - Birch  2 300 300 x 1200 £ 15.69 
+Plywood Sheet - Birch 1/8" 3.2 300 300 x 300 £ 2.44 
+Plywood Sheet - Birch 1/8" 3.2 300 300 x 1200 £ 8.22 
+           
+Hardwood Dowel N/A 3 600 N/A £ 0.98 
+Hardwood Dowel N/A 4 600 N/A £ 1.22 
+Hardwood Dowel N/A 5 600 N/A £ 1.36 
+Hardwood Dowel N/A 6 600 N/A £ 1.46 
+      
+Depron sheet N/A 2  1200 x 500 £ 4.50 
+Depron sheet N/A 3  1200 x 750 £ 3.50 
+Depron sheet N/A 5  1200 x 750 £ 5.56 
+           
+Easy Coat covering N/A ~60gsm 1000 1000 x 600 £ 3.66 
+0.01
+0.10
+1.00
+10.00
+100.00
+10 100 1000 10000
+Young's Modulus  (GPa)
+Density (g/cm3)
+Balsa
+Plywood
+Depron
+Aluminium
+Better
+
+6 Hints 
+ 
+1) What other material properties might be important? 
+2) Aim for a very lightweight design 
+3) Think carefully about the functions of the various components (e.g. a wing spar) so you can estimate 
+the loads (or type of loading) and then size the component 
+4) Use proper analysis metrics rather than ‘pros & cons’ to evaluate designs – can you use a number to 
+characterise the performance of a design variable? 

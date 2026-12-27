@@ -1,0 +1,16 @@
+# Preserve source hashes across Windows and Unix clones.
+* -text
+*.SLDASM binary
+*.SLDPRT binary
+*.SLDDRW binary
+*.npz binary
+*.npy binary
+*.zip binary
+*.pdf binary
+*.adb binary
+*.xfl binary
+*.bmp binary
+*.png binary
+*.step -diff
+*.su2 -diff
+*.vspscript linguist-language=AngelScript

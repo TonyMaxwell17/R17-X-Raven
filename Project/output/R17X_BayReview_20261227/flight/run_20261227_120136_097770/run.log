@@ -1,0 +1,49 @@
+Output C:\Users\18008\Desktop\Aerospace\Project\output\R17X_BayReview_20261227\flight\run_20261227_120136_097770
+{'python': '3.13.9', 'numpy': '2.3.5', 'scipy': '1.16.3', 'numba': '0.62.1', 'pandas': '2.3.3', 'llvmlite': '0.45.1'}
+hold SHA256 0efc267e4fed6497ff630da928243eeb224c2bcde0f5b26fbc23799a04ddb47f DB_KEYS ['F5', 'C1_840_M3_IW15', 'C2_835_M3_IW20', 'C3_845_M3_IW10', 'C4_840_M2_IW15', 'R17_V4_FINAL']
+F5 SHA256 records matching 349
+9/9 CFD diagnostics matched. CD_BL 0.019203882199444897 mesh SHA256 8ceade5b3c2ff0e6fe1ff9c123b2f4c3f11c6f366228c99146af192034ca4b5f
+CAD cloud/hull 3162 185 interfaces (np.float64(-178.52786404500043), 365.60118009533085, 200.0, -26.0, 6.0, 3.6793615633754113, -0.03489949670250097, 158.0) shoe [125.74367149   0.13213167  -4.85268417   2.           6.
+   2.           1.        ] nominal angles [17.4 17.4 17.4]
+Starting F5 wall 6.3
+F5 [3.85057704 4.33860778 4.8217954 ] deep, steep, fail, out: 10 1312 0 12
+Starting CAD_t0_d0 wall 26.26
+CAD_t0_d0 [3.95653167 4.43503247 4.87366954] deep, steep, fail, out: 57 1298 0 57
+Starting CAD_t0_d3 wall 35.08
+CAD_t0_d3 [3.90118567 4.38844207 4.82114991] deep, steep, fail, out: 82 1409 0 86
+Starting CAD_t1_d0 wall 44.0
+CAD_t1_d0 [3.93533354 4.41570543 4.85242723] deep, steep, fail, out: 68 1313 0 72
+Starting CAD_t1_d3 wall 52.93
+CAD_t1_d3 [3.87137586 4.36908034 4.80193257] deep, steep, fail, out: 98 1427 0 103
+Starting CAD_t2_d0 wall 61.85
+CAD_t2_d0 [3.90461187 4.39503448 4.83136672] deep, steep, fail, out: 79 1338 0 82
+Starting CAD_t2_d3 wall 70.57
+CAD_t2_d3 [3.84827499 4.34861386 4.78101264] deep, steep, fail, out: 107 1456 0 111
+Starting CAD_t3_d0 wall 79.02
+CAD_t3_d0 [3.87970377 4.37422421 4.81088203] deep, steep, fail, out: 91 1363 0 94
+Starting CAD_t3_d3 wall 87.57
+CAD_t3_d3 [3.80638418 4.32811645 4.76185884] deep, steep, fail, out: 124 1480 0 125
+Starting A_t0_d0 wall 96.0
+A_t0_d0 [3.95649078 4.43498621 4.87361943] deep, steep, fail, out: 57 1298 0 57
+Starting A_t0_d3 wall 104.55
+A_t0_d3 [3.90114816 4.38840248 4.8210939 ] deep, steep, fail, out: 82 1409 0 86
+Starting A_t1_d0 wall 112.99
+A_t1_d0 [3.93528907 4.41565235 4.85237006] deep, steep, fail, out: 68 1313 0 71
+Starting A_t1_d3 wall 121.42
+A_t1_d3 [3.87133391 4.36903887 4.80187429] deep, steep, fail, out: 98 1427 0 102
+Starting A_t2_d0 wall 129.9
+A_t2_d0 [3.9045756  4.39509929 4.83130447] deep, steep, fail, out: 79 1339 0 82
+Starting A_t2_d3 wall 138.26
+A_t2_d3 [3.84823754 4.34856626 4.78095983] deep, steep, fail, out: 107 1456 0 111
+Starting A_t3_d0 wall 146.71
+A_t3_d0 [3.8796629  4.37417454 4.81080791] deep, steep, fail, out: 91 1364 0 94
+Starting A_t3_d3 wall 155.1
+A_t3_d3 [3.80687456 4.32805502 4.76180145] deep, steep, fail, out: 124 1479 0 125
+Starting F5_fine wall 163.52
+F5_fine [3.85058101 4.33861108 4.82179886] deep, steep, fail, out: 10 1312 0 12
+Starting A_fine wall 184.85
+A_fine [3.95649239 4.43498923 4.87362211] deep, steep, fail, out: 57 1298 0 57
+Starting CAD_fine wall 202.88
+CAD_fine [3.95653345 4.43503537 4.8736724 ] deep, steep, fail, out: 57 1298 0 57
+Elapsed 222.05499009999994 seconds
+Done. 432 input files recorded.
