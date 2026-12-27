@@ -1,12 +1,22 @@
-# R17-X(Raven)
+# R17-X (Raven)
 
-**Group 04 · Indoor glider · R4.1 · Design review / HOLD**
+**Group 04 · Indoor glider · December 2026**
+
+## From R4 to R17-X
+
+For a month, we kept coming back to the same question. How much of the performance we saw in simulation could we keep in a glider we could actually build?
+
+An 840 mm wing had to fit inside the transport box with the aircraft assembled. A removable hatch would have made it easier to adjust the ballast, but cutting into the fuselage would have weakened it. We kept the cover in one piece and changed the assembly sequence instead. Now we weigh, trim and secure the ballast before sealing the bay.
+
+That was one of countless iterations between R4 and R17-X. Each setback forced us to look again at what we could trade away and what we needed to protect. **Raven has finally passed our design checks, and we’re preparing for our first production run.**
+
+> 渡鸦号 · 从 R4 到 R17-X，这一个月里，我们经历了无数次迭代，在一次次妥协与受阻中寻找答案。如今，渡鸦号终于通过设计检验，进入投产准备阶段。
 
 [Open the design review](Project/output/R17X_BayReview_20261227/README.md) · [SOLIDWORKS assembly folder](Project/output/R17X_BayReview_20261227/cad/A/SW) · [Full STEP](Project/output/R17X_BayReview_20261227/cad/A/R17_FINAL.step) · [Geometry and flight report](Project/output/R17X_Verification/outputs/R17X_Raven_Verification.pdf)
 
 ![Raven assembly in four views](Project/output/R17X_BayReview_20261227/cad/A/preview/preview.png)
 
-Raven is a Group 04 indoor glider with an 840 mm developed span. The selected configuration keeps the front bay cover intact. Ballast is weighed, trimmed and secured before the bay is sealed. The drawings and flight predictions are for design review. Physical fit, manufacturing and flight performance still require testing.
+**Build status.** The archived R4.1 review still marks manufacturing as **HOLD** pending physical checks of ballast fit and the sealing process. The flight results below are numerical predictions. Flight testing remains ahead of us.
 
 ## Start with the current aircraft
 
